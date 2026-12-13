@@ -1,12 +1,93 @@
-# 포트폴리오 템플릿
+# Just Portfolio
 
-어두운 배경, 넓은 여백, 절제된 스크롤 전환을 사용하는 Flutter Web 템플릿입니다.
-이름, 직무, 소개, 프로젝트, 연락처를 본인의 내용으로 교체해 사용할 수 있습니다.
-기본 문구와 프로젝트는 모두 작성 안내용 예시이며, 실제 인물의 이력이나 성과가 아닙니다.
+파일 하나만 고치면 내 포트폴리오 사이트가 되는 Flutter Web 템플릿이에요.
 
-## 내 정보로 바꾸기
+[![MIT 라이선스](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI 검사](https://github.com/yunassbl/just_portfolio/actions/workflows/portfolio.yml/badge.svg)](https://github.com/yunassbl/just_portfolio/actions/workflows/portfolio.yml)
+[![Flutter 버전](https://img.shields.io/badge/Flutter-3.47.8-02569B?logo=flutter)](#내-컴퓨터에서-실행하기-선택)
 
-먼저 `lib/features/home/data/portfolio_content.dart` 상단의 값만 수정하세요.
+[![라이브 데모 열기](https://img.shields.io/badge/Live%20Demo-FF8A3D?style=for-the-badge&logo=googlechrome&logoColor=white)](https://yunassbl.github.io/just_portfolio/)
+[![템플릿으로 내 저장소 만들기](https://img.shields.io/badge/Use%20this%20template-2EA44F?style=for-the-badge&logo=github&logoColor=white)](https://github.com/yunassbl/just_portfolio/generate)
+
+> Just Portfolio is a Flutter Web template for a one-page portfolio.<br />
+> Edit one content file, and GitHub Actions tests, builds, and deploys it to GitHub Pages.<br />
+> The interface is in Korean. Released under the [MIT license](LICENSE).
+
+## 대표 화면
+
+<img alt="왼쪽에 섹션 메뉴, 가운데에 이름·직무·한 줄 소개·이동 버튼, 오른쪽에 메타 정보가 있는 데스크톱 첫 화면" src="docs/images/preview-desktop.png" width="1440" />
+
+<img alt="위쪽에 현재 섹션 헤더가 있고 이름·직무·소개·버튼이 세로로 쌓인 휴대폰 첫 화면" src="docs/images/preview-mobile.png" width="390" />
+
+## 이게 뭐예요?
+
+어두운 배경, 넓은 여백, 스크롤하면 살며시 떠오르는 전환. 이런 분위기의 한 페이지짜리 포트폴리오를 바로 쓸 수 있게 만든 템플릿이에요.
+
+화면에 보이는 **이름을 입력하세요**, **섹션 1** 같은 글자는 일부러 비워 둔 자리예요. 그 자리에 내 이름과 프로젝트를 넣으면 끝이에요.
+기본 문구와 프로젝트는 모두 작성 안내용 예시이고, 실제 인물의 이력이나 성과가 아니에요.
+
+- **코드를 잘 몰라도 돼요.** 글자만 바꾸면 되고, GitHub 웹에서 고쳐도 자동으로 검사하고 배포해요.
+- **화면 크기에 맞춰 바뀌어요.** 넓은 화면(1000px 이상)에선 왼쪽 메뉴, 좁은 화면에선 위쪽 헤더로 보여요.
+- **섹션을 빼거나 순서를 바꿔도 돼요.** 메뉴와 번호가 알아서 맞춰져요.
+- **실수하면 배포 전에 막아줘요.** 같은 ID를 두 번 쓰는 식의 실수는 자동 검사에서 걸러져요.
+
+## 섹션 구성
+
+기본으로 섹션 7개가 아래 순서로 들어 있어요. 메뉴 이름은 `섹션 1`~`섹션 7`이고, 원하는 이름으로 바꿀 수 있어요.
+
+| 순서 | 섹션 ID        | 보여주는 내용                                    | 고칠 값                                                      |
+| ---- | -------------- | ------------------------------------------------ | ------------------------------------------------------------ |
+| 1    | `intro`        | 이름, 직무, 한 줄 소개, 이동 버튼, 메타 정보     | `name`, `role`, `tagline`, `heroDescription`, `introMeta`    |
+| 2    | `about`        | 프로필 이미지 자리와 자기소개 문단               | `aboutParagraphs`                                            |
+| 3    | `capabilities` | 역량 목록. 마우스를 올리거나 누르면 상세 카드    | `capabilities`                                               |
+| 4    | `caseStudies`  | 문제부터 결과까지 단계별로 적는 대표 사례 카드   | `caseStudies`                                                |
+| 5    | `projects`     | 카테고리 필터, 프로젝트 목록과 상세              | `projects`                                                   |
+| 6    | `stack`        | 분야별 기술·도구                                 | `techStackGroups`                                            |
+| 7    | `contact`      | 마지막 인사, 연락처, 크레딧                      | `contactMessage`, `contacts`, `creditLine1`, `creditLine2`   |
+
+<table>
+  <tr>
+    <td><img alt="프로필 이미지 자리와 자기소개 문단 세 줄이 있는 소개 섹션" src="docs/images/section-about.png" width="380" /><br /><b>2. 소개</b> <code>about</code></td>
+    <td><img alt="왼쪽 역량 목록과 오른쪽 선택한 역량의 상세 카드가 있는 역량 섹션" src="docs/images/section-capabilities.png" width="380" /><br /><b>3. 역량</b> <code>capabilities</code></td>
+  </tr>
+  <tr>
+    <td><img alt="상태·플랫폼·역할과 문제부터 결과까지 적는 대표 사례 카드" src="docs/images/section-case-studies.png" width="380" /><br /><b>4. 대표 사례</b> <code>caseStudies</code></td>
+    <td><img alt="카테고리 필터, 프로젝트 목록, 선택한 프로젝트 상세 패널이 있는 프로젝트 섹션" src="docs/images/section-projects.png" width="380" /><br /><b>5. 프로젝트</b> <code>projects</code></td>
+  </tr>
+  <tr>
+    <td><img alt="분야 이름과 기술 목록이 줄마다 있는 기술·도구 섹션" src="docs/images/section-stack.png" width="380" /><br /><b>6. 기술·도구</b> <code>stack</code></td>
+    <td><img alt="마지막 인사 문장, 이메일·전화번호·GitHub·웹사이트 목록, 크레딧이 있는 연락처 섹션" src="docs/images/section-contact.png" width="380" /><br /><b>7. 연락처</b> <code>contact</code></td>
+  </tr>
+</table>
+
+## 3단계로 내 포트폴리오 만들기
+
+Flutter를 설치하지 않아도 돼요. GitHub 웹에서 전부 할 수 있어요.
+
+### 1단계. 내 저장소 만들기
+
+위의 **Use this template** 버튼을 누르고 **Create a new repository**를 골라요.
+
+저장소 이름에 따라 사이트 주소가 정해져요. 경로는 자동으로 맞춰지니까 따로 설정할 건 없어요.
+
+| 저장소 이름            | 사이트 주소                            |
+| ---------------------- | -------------------------------------- |
+| `my-portfolio`         | `https://내아이디.github.io/my-portfolio/` |
+| `내아이디.github.io`   | `https://내아이디.github.io/`          |
+
+공개 범위는 **Public**으로 만들어요. GitHub Free에서는 비공개 저장소에 Pages를 쓸 수 없어요.
+
+### 2단계. Pages 켜기 (처음 한 번만)
+
+1. 내 저장소의 **Settings → Pages → Build and deployment → Source**에서 **GitHub Actions**를 골라요.
+2. **Actions** 탭 → 왼쪽 목록의 **Portfolio CI and Pages** → **Run workflow** → 브랜치 `main` → **Run workflow**를 눌러요.
+3. 초록 체크가 뜨면 배포 끝이에요. 사이트 주소는 **Settings → Pages** 맨 위나 실행 결과의 `Deploy Pages` 단계에서 볼 수 있어요.
+
+> 저장소를 만들자마자 Actions가 혼자 한 번 돌았을 수도 있어요. Pages를 켜기 전이라 배포 단계가 실패(빨간 X)로 보여도 괜찮아요. Pages를 켠 다음 위 2번처럼 다시 실행하면 돼요.
+
+### 3단계. 내 정보로 바꾸기
+
+[`lib/features/home/data/portfolio_content.dart`](lib/features/home/data/portfolio_content.dart)를 열고 연필 모양 **Edit this file** 버튼을 눌러요. 맨 위 값부터 바꿔요.
 
 ```dart
 static const name = '이름을 입력하세요';
@@ -19,30 +100,50 @@ static const websiteUrl = 'https://example.com';
 static const resumeUrl = '';
 ```
 
-이름과 직무는 첫 화면과 메뉴에, 이메일과 전화번호는 연락처에 반영됩니다.
-전화번호는 국가번호를 포함해 입력할 수 있습니다. 예시의 0으로만 된 번호는 전화 링크를 활성화하지 않습니다.
-필요 없는 연락처는 해당 값을 빈 문자열로 두면 화면에서 숨겨집니다.
+다 바꿨으면 **Commit changes**를 눌러요. Actions가 알아서 검사 → 빌드 → 배포를 해요. 몇 분 뒤 사이트를 새로고침하면 바뀌어 있어요.
 
-같은 파일에서 나머지 내용도 수정할 수 있습니다.
+> 따옴표 `' '` 안의 글자만 바꾸고 `static const`, `=`, `;`는 그대로 둬요.
 
-| 항목 | 수정할 값 |
-| --- | --- |
-| 첫 화면 문구 | `tagline`, `heroDescription`, `introMeta` |
-| 자기소개 | `aboutParagraphs` |
-| 역량 | `capabilities` |
-| 대표 사례 | `caseStudies` |
-| 프로젝트 | `projects` |
-| 기술·도구 | `techStackGroups` |
-| 마지막 인사와 크레딧 | `contactMessage`, `creditLine1`, `creditLine2` |
+## 내용 자세히 바꾸기
 
-프로젝트마다 고유한 `id`를 사용하세요. 링크를 빈 문자열로 두면 해당 링크는 표시하지 않습니다.
-프로젝트가 없거나 선택한 카테고리가 비어 있어도 안내 문구가 표시됩니다.
-이미지는 기본적으로 placeholder이며 실제 프로필이나 프로젝트 이미지가 포함되어 있지 않습니다.
+모든 내용은 [`portfolio_content.dart`](lib/features/home/data/portfolio_content.dart) 한 파일에 있어요.
 
-## 섹션 이름과 순서 바꾸기
+### 기본 정보와 연락처
 
-콘텐츠 파일의 `sections` 목록을 수정하세요. 기본 메뉴 이름은 `섹션 1`부터 `섹션 7`까지입니다.
-`id`는 섹션 종류이고, `label`은 메뉴와 본문 제목입니다.
+- 이름과 직무는 첫 화면과 메뉴에 들어가요. 이메일과 전화번호는 연락처 섹션에 들어가요.
+- 전화번호는 국가번호를 넣어도 돼요. 예시처럼 0으로만 된 번호는 눌러도 전화가 연결되지 않아요.
+- 안 쓰는 연락처는 값을 빈 문자열 `''`로 두면 화면에서 사라져요.
+
+### 나머지 내용
+
+| 화면 영역              | 고칠 값                                          |
+| ---------------------- | ------------------------------------------------ |
+| 첫 화면 문구           | `tagline`, `heroDescription`, `introMeta`        |
+| 자기소개               | `aboutParagraphs`                                |
+| 역량                   | `capabilities`                                   |
+| 대표 사례              | `caseStudies`                                    |
+| 프로젝트               | `projects`                                       |
+| 기술·도구              | `techStackGroups`                                |
+| 마지막 인사와 크레딧   | `contactMessage`, `creditLine1`, `creditLine2`   |
+
+### 프로젝트
+
+- 프로젝트마다 `id`를 다르게 써요. 같은 `id`가 두 번 있으면 자동 검사에서 막혀요.
+- `category`는 아래 넷 중 하나를 골라요. 프로젝트 섹션의 필터 버튼과 연결돼요.
+
+  | 값                             | 필터 이름 |
+  | ------------------------------ | --------- |
+  | `ProjectCategory.mobileApp`    | 앱        |
+  | `ProjectCategory.web`          | 웹        |
+  | `ProjectCategory.automation`   | 자동화    |
+  | `ProjectCategory.experiment`   | 기타      |
+
+- `githubUrl`, `demoUrl`, `storeUrl` 중 빈 문자열 `''`로 둔 링크는 표시하지 않아요.
+- 프로젝트가 하나도 없거나 고른 카테고리가 비어 있어도 안내 문구가 나와요.
+
+### 섹션 이름과 순서
+
+같은 파일의 `sections` 목록을 고쳐요. `id`는 섹션 종류이고, `label`은 메뉴와 본문 제목이에요.
 
 ```dart
 static const List<SectionIndexItem> sections = [
@@ -53,41 +154,91 @@ static const List<SectionIndexItem> sections = [
 ];
 ```
 
-목록에서 항목을 삭제하거나 순서를 바꾸면 메뉴, 본문, 번호가 함께 바뀝니다.
-각 `id`는 한 번만 사용하세요. 프로젝트나 연락처 섹션을 빼면 첫 화면의 해당 이동 버튼도 숨겨집니다.
-데스크톱과 모바일 모두 자유 스크롤이며, 섹션 높이를 강제로 고정하지 않습니다.
+- 항목을 지우거나 순서를 바꾸면 메뉴, 본문, 번호가 같이 바뀌어요.
+- 각 `id`는 한 번만 써요.
+- 프로젝트(`projects`)나 연락처(`contact`) 섹션을 빼면 첫 화면의 해당 이동 버튼도 숨겨져요.
+- 데스크톱과 모바일 모두 자유롭게 스크롤해요. 섹션 높이를 화면에 고정하지 않아요.
 
-## 실행과 검증
+### 문장 쓸 때 팁
 
-검증된 버전은 **Flutter 3.47.8 stable / Dart 3.13.7**이며, 자동화에서도 같은 버전을 사용합니다.
-현재 `pubspec.lock`의 최소 조건은 Flutter 3.44.0 이상과 Dart 3.13.0 이상입니다. 재현 가능한 실행을 위해 검증된 버전을 권장합니다.
+- 글자는 작은따옴표 `'...'` 안에 써요. 문장 안에 작은따옴표를 넣고 싶으면 `\'`처럼 앞에 `\`를 붙여요.
+- 줄을 바꾸고 싶으면 `\n`을 넣어요. `heroDescription` 예시를 참고해요.
+- 목록의 항목 사이 쉼표 `,`는 지우지 않아요.
+
+### 색과 글씨
+
+색과 기본 글씨 스타일은 [`app_theme.dart`](lib/app/theme/app_theme.dart)에서 바꿔요. 포인트 색인 `primary`(기본 주황 `#FF8A3D`)만 바꿔도 분위기가 꽤 달라져요.
+
+### 웹 제목, 설명, 아이콘
+
+- 앱 안의 제목은 콘텐츠 파일의 `siteTitle`에서 바꿔요.
+- [`web/index.html`](web/index.html)에서 페이지 제목, 설명, 언어, 모바일 표시 이름을 바꿔요.
+- [`web/manifest.json`](web/manifest.json)에서 앱 이름, 설명, 아이콘, 테마 색을 바꿔요.
+- 기본 아이콘은 Flutter 기본 아이콘이에요. 공개 전에 내 아이콘으로 바꾸는 걸 추천해요.
+
+## 자동 검사와 배포
+
+[`.github/workflows/portfolio.yml`](.github/workflows/portfolio.yml)이 검사와 배포를 맡아요.
+
+| 상황                      | 하는 일                                                                       |
+| ------------------------- | ----------------------------------------------------------------------------- |
+| `main` 대상 PR            | SDK 확인, 경로 검사, 의존성 설치, 분석, 테스트, 웹 빌드. 배포는 안 해요.      |
+| 공개 저장소의 `main` push | 검증이 전부 성공하면 Pages에 배포해요.                                        |
+| 비공개 저장소             | 검증만 하고 배포 산출물 업로드와 Pages 배포는 건너뛰어요.                     |
+| Actions에서 수동 실행     | 고른 브랜치를 검증해요. 공개 저장소의 `main`을 고르면 성공 후 배포까지 해요.  |
+
+- 분석, 테스트, 빌드 중 하나라도 실패하면 새 버전을 배포하지 않아요. 이전에 배포된 사이트가 그대로 남아요.
+- 섹션·프로젝트 ID 중복 같은 잘못된 콘텐츠 설정도 테스트 단계에서 막아요.
+- 배포는 `main` 브랜치에서만 해요.
+- 배포 job에만 Pages 쓰기와 ID 토큰 권한을 줘요. 검증 job의 저장소 권한은 읽기 전용이에요. 개인 액세스 토큰은 필요 없어요.
+- 배포 경로는 [`.github/scripts/base_href.sh`](.github/scripts/base_href.sh)가 저장소 이름으로 계산해요. 일반 저장소는 `/저장소이름/`, `아이디.github.io` 저장소는 `/`예요.
+- 이 자동 계산은 기본 `github.io` 주소용이에요. 별도 도메인을 연결할 때는 도메인과 base 경로 설정을 따로 확인해요.
+- 비공개 저장소의 Actions 실행은 계정의 사용량 한도와 정책을 따라요.
+
+## 내 컴퓨터에서 실행하기 (선택)
+
+검증된 버전은 **Flutter 3.47.8 stable / Dart 3.13.7**이고, 자동 검사도 같은 버전을 써요.
+`pubspec.lock` 기준 최소 조건은 Flutter 3.44.0 이상, Dart 3.13.0 이상이에요. 같은 결과를 보려면 검증된 버전을 추천해요.
+
+| 명령어                         | 언제 쓰나요                                   |
+| ------------------------------ | --------------------------------------------- |
+| `flutter pub get`              | 처음 한 번, 의존성을 받아요.                  |
+| `flutter run -d chrome`        | 고친 내용을 크롬에서 바로 봐요.               |
+| `flutter analyze`              | 코드 문법과 규칙을 검사해요.                  |
+| `flutter test`                 | 자동 테스트를 돌려요.                         |
+| `flutter build web --release`  | 배포할 파일을 `build/web`에 만들어요.         |
+
+하위 경로에 직접 배포할 때는 경로를 지정해요. 루트 주소는 기본 빌드를 쓰면 돼요.
 
 ```sh
-flutter pub get
-flutter run -d chrome
-flutter analyze
-flutter test
-flutter build web --release
+flutter build web --release --base-href /REPOSITORY_NAME/
 ```
 
-기능 테스트는 `test/fixtures/portfolio_fixtures.dart`의 고정 데이터를 사용합니다.
-소개나 연락처, 프로젝트 같은 예시 콘텐츠를 수정할 때 테스트 데이터를 함께 고칠 필요는 없습니다.
-`test/portfolio_content_test.dart`는 실제 콘텐츠의 섹션·프로젝트 ID 중복과 모바일·데스크톱 렌더링 오류를 검사합니다.
-사용하지 않는 연락처나 프로젝트를 비우고 섹션을 삭제·재정렬하는 것은 허용되지만, ID는 중복되면 안 됩니다.
+배포할 대상은 `build/web`이에요. 소스 폴더를 그대로 Pages에 올리면 Flutter 앱이 실행되지 않아요.
 
-색상과 기본 텍스트 스타일은 `lib/app/theme/app_theme.dart`에서 수정합니다.
+### 테스트는 이렇게 나뉘어 있어요
+
+- 기능 테스트는 [`test/fixtures/portfolio_fixtures.dart`](test/fixtures/portfolio_fixtures.dart)의 고정 데이터를 써요. 그래서 내 콘텐츠를 고쳐도 테스트 데이터는 안 고쳐도 돼요.
+- [`test/portfolio_content_test.dart`](test/portfolio_content_test.dart)는 실제 콘텐츠의 섹션·프로젝트 ID 중복과 모바일·데스크톱 화면 오류를 검사해요.
+- 안 쓰는 연락처나 프로젝트를 비우고 섹션을 지우거나 순서를 바꾸는 건 괜찮아요. ID만 겹치지 않게 해요.
+
+### SDK와 Actions 버전을 바꿀 때
+
+워크플로의 `FLUTTER_VERSION`, `DART_VERSION`과 이 문서의 검증 버전을 같이 바꾸고, 테스트와 빌드를 다시 확인해요.
+워크플로에서 쓰는 Actions는 커밋 SHA로 고정돼 있어요. 올릴 때는 해당 릴리스의 변경 내용도 확인해요.
 
 ## 글꼴
 
-기본 영문 글꼴은 Flutter Web의 Roboto이며, 한글 등 지원하지 않는 문자는 렌더러의 자동 폴백을 사용합니다.
-Pretendard나 Inter 파일을 기본으로 번들하거나 별도 웹폰트 CSS를 불러오지 않습니다.
-다만 기본·폴백 글꼴의 네트워크 요청까지 없어지는 것은 아닙니다. 처음 표시하는 문자와 캐시 상태에 따라 요청량이 달라질 수 있습니다.
-`web/index.html`의 `fonts.gstatic.com` preconnect는 이 기본·폴백 요청을 위한 설정입니다.
+기본 영문 글꼴은 Flutter Web의 Roboto이고, 한글처럼 Roboto에 없는 글자는 렌더러가 자동으로 대체 글꼴을 써요.
+Pretendard나 Inter 파일을 기본으로 넣거나 별도 웹폰트 CSS를 불러오지 않아요.
+그렇다고 기본·대체 글꼴의 네트워크 요청까지 없어지는 건 아니에요. 처음 보여주는 글자와 캐시 상태에 따라 요청량이 달라질 수 있어요.
+`web/index.html`의 `fonts.gstatic.com` preconnect는 이 기본·대체 글꼴 요청을 위한 설정이에요.
 
-### 선택: Pretendard 사용하기
+<details>
+<summary><b>선택: Pretendard 쓰기</b></summary>
 
-원하는 경우에만 [Pretendard 공식 배포본](https://github.com/orioncactus/pretendard/releases)에서 일반 Pretendard의 원본 OTF 파일과 해당 라이선스를 받아 등록하세요.
-Pretendard Std는 한글용 버전이 아닙니다. 아래 경로는 등록 예시이며 실제 폰트 파일은 이 템플릿에 포함되어 있지 않습니다.
+원할 때만 [Pretendard 공식 배포본](https://github.com/orioncactus/pretendard/releases)에서 일반 Pretendard의 원본 OTF 파일과 라이선스를 받아 등록해요.
+Pretendard Std는 한글용 버전이 아니에요. 아래 경로는 등록 예시이고, 실제 폰트 파일은 이 템플릿에 들어 있지 않아요.
 
 ```text
 assets/fonts/Pretendard-Regular.otf
@@ -97,8 +248,8 @@ assets/fonts/Pretendard-Bold.otf
 assets/fonts/Pretendard-LICENSE.txt
 ```
 
-폰트와 동봉된 라이선스 전문을 `Pretendard-LICENSE.txt`로 보존하고, 기존 `pubspec.yaml`의 `flutter:` 항목에 합쳐 등록합니다.
-루트의 MIT `LICENSE`를 폰트 라이선스로 덮어쓰거나 `flutter:` 항목을 중복 생성하지 마세요.
+폰트와 같이 받은 라이선스 전문을 `Pretendard-LICENSE.txt`로 보존하고, 기존 `pubspec.yaml`의 `flutter:` 항목에 합쳐서 등록해요.
+루트의 MIT `LICENSE`를 폰트 라이선스로 덮어쓰거나 `flutter:` 항목을 하나 더 만들지 않아요.
 
 ```yaml
 flutter:
@@ -118,79 +269,94 @@ flutter:
           weight: 700
 ```
 
-그다음 `AppTheme.dark()`의 `ThemeData`에서 `fontFamily: 'Roboto'`를 `fontFamily: 'Pretendard'`로 변경하세요.
-폰트·라이선스 파일과 pubspec·테마 변경을 함께 커밋하면 Actions가 다시 검증하고 빌드합니다. 로컬에서 작업할 때는 `flutter pub get`도 실행하세요.
-HTML에 CSS 링크만 추가하는 것으로 Flutter CanvasKit 글꼴 적용을 대신하지 마세요.
+그다음 `AppTheme.dark()`의 `ThemeData`에서 `fontFamily: 'Roboto'`를 `fontFamily: 'Pretendard'`로 바꿔요.
+폰트·라이선스 파일과 pubspec·테마 변경을 같이 커밋하면 Actions가 다시 검사하고 빌드해요. 로컬에서 작업할 때는 `flutter pub get`도 실행해요.
+HTML에 CSS 링크만 추가해서는 Flutter CanvasKit 글꼴이 바뀌지 않아요.
 
-예시는 현재 사용하는 400/500/600/700 굵기입니다. 일부 굵기를 생략하면 표시가 달라질 수 있으므로 직접 확인하세요.
-원본 파일의 라이선스 조건을 따르고, 선택 적용 후에는 데스크톱·모바일에서 글꼴·굵기·줄바꿈과 첫 화면 로딩을 확인하세요.
-번들 크기만으로 로딩 시간이 몇 배 늘어난다고 단정할 수 없으며, 브라우저가 실제로 받은 바이트와 표시 시간을 따로 측정해야 합니다.
+예시는 지금 쓰는 400/500/600/700 굵기예요. 일부 굵기를 빼면 표시가 달라질 수 있으니 직접 확인해요.
+원본 파일의 라이선스 조건을 따르고, 적용한 뒤에는 데스크톱·모바일에서 글꼴, 굵기, 줄바꿈, 첫 화면 로딩을 확인해요.
+번들 크기만 보고 로딩 시간이 몇 배 늘어난다고 단정할 수는 없어요. 브라우저가 실제로 받은 바이트와 표시 시간을 따로 재야 해요.
 
-## 웹 제목과 설명
+</details>
 
-앱 내부 제목은 콘텐츠 파일의 `siteTitle`에서 바꿉니다.
-정적 메타데이터는 다음 파일에서도 수정하세요.
+## 폴더 구조
 
-- `web/index.html`: 페이지 제목, 설명, 언어, 모바일 표시 이름.
-- `web/manifest.json`: 앱 이름, 설명, 아이콘, 테마 색상.
-
-기본 아이콘은 Flutter 기본 아이콘입니다. 공개 전에 원하는 아이콘으로 교체하세요.
-Flutter Web의 초기 로딩과 검색 노출 특성을 고려해 사용하세요.
-
-## GitHub Pages에 배포하기
-
-자동 검증과 배포는 `.github/workflows/portfolio.yml`에 포함되어 있습니다.
-로컬에 Flutter를 설치하지 않아도 GitHub 웹에서 콘텐츠를 수정하고 커밋하면 검증과 배포를 진행할 수 있습니다.
-
-### 처음 한 번 설정하기
-
-1. 소스를 자신의 GitHub 저장소로 가져오고 기본 브랜치를 `main`으로 설정합니다.
-2. 저장소의 Actions 사용을 허용합니다. Fork한 저장소라면 Actions 탭에서 워크플로우 실행을 활성화해야 할 수 있습니다.
-3. 공개 저장소에서 `Settings → Pages → Build and deployment → Source`를 `GitHub Actions`로 설정합니다.
-4. 콘텐츠 파일을 수정하고 `main`에 커밋합니다.
-5. Actions 탭의 `Portfolio CI and Pages` 실행 결과와 `github-pages` 배포 주소를 확인합니다.
-
-### 실행 조건
-
-| 상황 | 실행 내용 |
-| --- | --- |
-| `main` 대상 PR | SDK 확인, 경로 검사, 의존성 설치, 분석, 테스트, 웹 빌드. 배포하지 않음 |
-| 공개 저장소의 `main` push | 검증이 모두 성공한 경우 Pages 배포 |
-| 비공개 저장소 | 검증은 실행하고 배포 산출물 업로드와 Pages 배포 job은 건너뜀 |
-| Actions에서 수동 실행 | 선택한 브랜치에서 검증. 공개 저장소의 `main`을 선택한 경우에만 성공 후 배포 |
-
-분석·테스트·빌드 중 하나라도 실패하면 새 버전을 배포하지 않습니다. 실패한 단계의 로그를 확인하세요.
-섹션·프로젝트 ID 중복 같은 잘못된 콘텐츠 설정도 테스트 단계에서 차단합니다.
-배포 job에만 Pages 쓰기와 ID 토큰 권한을 부여하며, 검증 job의 저장소 권한은 읽기 전용입니다.
-별도의 개인 액세스 토큰을 입력할 필요는 없습니다.
-
-GitHub Free의 비공개 저장소에서는 Pages를 사용할 수 없습니다.
-공개 전에는 검증 job을 확인하고, 공개 전환과 Pages 설정 후 실제 배포를 확인하세요.
-비공개 저장소의 Actions 실행은 계정의 사용량 한도와 정책을 따릅니다.
-
-### 배포 경로 자동 처리
-
-- 일반 저장소 `USERNAME/REPOSITORY_NAME`: `/REPOSITORY_NAME/`.
-- 루트 사이트 저장소 `USERNAME/USERNAME.github.io`: `/`.
-
-워크플로우가 `.github/scripts/base_href.sh`로 경로를 계산하므로 직접 입력할 필요가 없습니다.
-이 자동 계산은 기본 `github.io` 주소용입니다. 별도 도메인을 연결할 때는 도메인과 base 경로 설정을 따로 확인하세요.
-
-### 로컬에서 직접 빌드하기
-
-루트 주소는 기본 빌드를 사용하고, 하위 경로는 다음처럼 지정합니다.
-
-```sh
-flutter build web --release --base-href /REPOSITORY_NAME/
+```text
+lib/
+  main.dart                      앱 시작
+  app/
+    app.dart                     앱 설정과 콘텐츠 연결
+    theme/app_theme.dart         색과 글씨 스타일
+  features/home/
+    data/
+      portfolio_content.dart     내 정보는 여기만 고치면 돼요
+      portfolio_data.dart        데이터 모양, 섹션 ID, 프로젝트 카테고리
+    presentation/
+      pages/                     전체 페이지 (메뉴와 스크롤)
+      sections/                  섹션 7개 화면
+      widgets/                   메뉴, 스크롤 등장 효과 같은 공용 부품
+test/                            자동 테스트
+web/                             웹 제목, 설명, 아이콘
+.github/                         자동 검사·배포 설정
+docs/images/                     이 문서의 스크린샷
 ```
 
-배포 대상은 `build/web`입니다. 소스 폴더를 그대로 Pages에 게시하면 Flutter 앱이 실행되지 않습니다.
+## 자주 묻는 질문
 
-자동화의 SDK 버전을 바꿀 때는 워크플로우의 `FLUTTER_VERSION`, `DART_VERSION`과 이 문서의 검증 버전을 함께 변경하고 테스트·빌드를 다시 확인하세요.
-워크플로우에서 직접 사용하는 Actions는 커밋 SHA로 고정되어 있습니다. 업데이트 시 해당 릴리스의 변경 내용도 확인하세요.
+### Actions에 빨간 X가 떴어요.
+
+실패한 실행을 눌러서 빨간 단계의 로그를 봐요. 실패하면 배포를 안 하니까 이전 사이트는 그대로 있어요.
+
+- **Analyze 단계 실패**: 따옴표나 쉼표가 빠졌을 가능성이 커요. 마지막으로 고친 줄부터 확인해요.
+- **Test 단계 실패**: 섹션이나 프로젝트 `id`가 겹치지 않는지 확인해요.
+- **Deploy Pages 단계 실패**: **Settings → Pages → Source**가 **GitHub Actions**인지 확인하고 다시 실행해요.
+
+### 사이트가 안 열리거나 안 바뀌었어요.
+
+- Actions 실행이 `Deploy Pages`까지 초록 체크인지 확인해요.
+- 주소 끝의 `/저장소이름/`이 맞는지 확인해요.
+- 배포가 끝나고 조금 기다렸다가 새로고침해요.
+
+### 버튼 이름이나 카테고리 이름도 바꾸고 싶어요.
+
+몇몇 고정 문구는 콘텐츠 파일이 아니라 화면 코드에 있어요.
+
+- 첫 화면 버튼 `프로젝트 보기`, `연락하기`: [`portfolio_intro_section.dart`](lib/features/home/presentation/sections/portfolio_intro_section.dart)
+- 대표 사례의 항목 이름(`문제`, `원인 분석` 등): [`portfolio_case_studies_section.dart`](lib/features/home/presentation/sections/portfolio_case_studies_section.dart)
+- 프로젝트 카테고리 이름(`앱`, `웹` 등): [`portfolio_data.dart`](lib/features/home/data/portfolio_data.dart)의 `ProjectCategory` 괄호 안 글자
+
+### 프로필이나 프로젝트 사진을 넣고 싶어요.
+
+지금은 이미지 자리 표시 박스만 있어요. 실제 이미지를 넣으려면 화면 코드를 고쳐야 해요.
+
+### 이력서 링크를 걸고 싶어요.
+
+`resumeUrl`에 이력서 파일의 `https://` 주소를 넣어요. 비워 두면 연락처에서 숨겨져요.
+
+### 영어 사이트로 쓸 수 있어요?
+
+콘텐츠 파일의 글은 영어로 써도 돼요. 다만 위에 적은 고정 문구는 한국어라서 같이 바꿔야 하고, `web/index.html`의 `lang="ko"`도 바꿔요.
+
+### 처음 열 때 느리거나 검색에 잘 안 나와요.
+
+Flutter Web은 첫 로딩과 검색 노출 방식이 일반 웹페이지와 달라요. 이 점을 고려해서 써요.
+
+### Fork해도 돼요?
+
+돼요. 다만 **Use this template**로 만드는 걸 추천해요. Fork한 저장소라면 Actions 탭에서 워크플로 실행을 직접 켜야 할 수 있어요.
+
+### 이 README는 어떻게 해요?
+
+템플릿 안내문이라서 내 저장소에서는 자유롭게 고치거나 지워도 돼요. `docs/images/`도 사이트에는 쓰이지 않아서 지워도 돼요.
+`LICENSE` 파일은 지우지 말고 남겨 둬요.
+
+## 기여하기
+
+쓰다가 발견한 문제나 개선 아이디어는 GitHub 이슈나 PR(변경 요청)로 알려주세요.
+PR을 보내기 전에 `flutter analyze`와 `flutter test`를 실행해요.
 
 ## 라이선스
 
-이 프로젝트의 코드는 [MIT 라이선스](LICENSE)를 따릅니다.
-개인·상업적 사용, 수정과 재배포가 가능하며, 원본 저작권 및 라이선스 고지를 유지해야 합니다.
-외부 패키지와 추후 추가하는 폰트·이미지는 각각의 라이선스를 확인하세요.
+이 프로젝트의 코드는 [MIT 라이선스](LICENSE)를 따라요. 저작권 표기는 © 2026 yunassbl이에요.
+개인·상업적 사용, 수정, 재배포가 가능하고, 원본 저작권과 라이선스 고지는 유지해야 해요.
+외부 패키지와 나중에 추가하는 폰트·이미지는 각각의 라이선스를 확인해요.
