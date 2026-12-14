@@ -309,6 +309,7 @@ docs/images/                     이 문서의 스크린샷
 
 - **Analyze 단계 실패**: 따옴표나 쉼표가 빠졌을 가능성이 커요. 마지막으로 고친 줄부터 확인해요.
 - **Test 단계 실패**: 섹션이나 프로젝트 `id`가 겹치지 않는지 확인해요.
+  - 로그에 `Shell subprocess crashed`가 보이면 내 수정 때문이 아니라 GitHub 실행 환경에서 테스트 프로그램이 갑자기 꺼진 걸 수 있어요. 실행 페이지 오른쪽 위 **Re-run jobs** → **Re-run failed jobs**로 다시 돌려 봐요. 다시 해도 같으면 이슈로 알려 주세요.
 - **Deploy Pages 단계 실패**: **Settings → Pages → Source**가 **GitHub Actions**인지 확인하고 다시 실행해요.
 
 ### 사이트가 안 열리거나 안 바뀌었어요.
