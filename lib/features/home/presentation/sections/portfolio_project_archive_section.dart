@@ -73,9 +73,13 @@ class _PortfolioProjectArchiveSectionState
 
                 if (!wide) {
                   return Column(
-                    children: projects
-                        .map((project) => _MobileProjectTile(project: project))
-                        .toList(),
+                    children: [
+                      for (final project in projects)
+                        _MobileProjectTile(
+                          key: ValueKey(project.id),
+                          project: project,
+                        ),
+                    ],
                   );
                 }
 
@@ -108,9 +112,9 @@ class _PortfolioProjectArchiveSectionState
                         duration: const Duration(milliseconds: 220),
                         switchInCurve: Curves.easeOutCubic,
                         switchOutCurve: Curves.easeOutCubic,
-                        child: _ProjectDetailPanel(
+                        child: ThinPanel(
                           key: ValueKey(selected.id),
-                          project: selected,
+                          child: _ProjectDetails(project: selected),
                         ),
                       ),
                     ),
@@ -154,6 +158,12 @@ class _FilterBar extends StatelessWidget {
     );
   }
 }
+
+String _projectSummary(ProjectItem project) => [
+  project.category.label,
+  project.year,
+  project.status,
+].where((value) => value.trim().isNotEmpty).join(' / ');
 
 class _ProjectListRow extends StatelessWidget {
   const _ProjectListRow({
@@ -207,7 +217,7 @@ class _ProjectListRow extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      '${project.category.label} / ${project.year} / ${project.status}',
+                      _projectSummary(project),
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ],
@@ -221,45 +231,57 @@ class _ProjectListRow extends StatelessWidget {
   }
 }
 
-class _ProjectDetailPanel extends StatelessWidget {
-  const _ProjectDetailPanel({super.key, required this.project});
+class _ProjectDetails extends StatelessWidget {
+  const _ProjectDetails({required this.project, this.compact = false});
 
   final ProjectItem project;
+  final bool compact;
 
   @override
   Widget build(BuildContext context) {
-    return ThinPanel(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const ImagePlaceholder(label: 'PROJECT\nIMAGE', height: 220),
+    final theme = Theme.of(context).textTheme;
+    final tech = project.techStack
+        .where((item) => item.trim().isNotEmpty)
+        .join(' / ');
+    final gap = compact ? 14.0 : 20.0;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        ImagePlaceholder(label: 'PROJECT\nIMAGE', height: compact ? 150 : 220),
+        // The mobile header already contains the title.
+        if (!compact) ...[
           const SizedBox(height: 22),
-          Text(
-            project.title,
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
-          const SizedBox(height: 8),
-          Text(project.subtitle, style: Theme.of(context).textTheme.bodyMedium),
-          const SizedBox(height: 20),
-          SelectableText(
-            project.description,
-            style: Theme.of(context).textTheme.bodyLarge,
-          ),
-          const SizedBox(height: 20),
-          MetaBlock(label: 'ROLE', value: project.role),
-          MetaBlock(label: 'TECH', value: project.techStack.join(' / ')),
-          const SizedBox(height: 8),
-          for (final item in project.highlights) BulletLine(text: item),
-          const SizedBox(height: 14),
-          _ProjectLinks(project: project),
+          Text(project.title, style: theme.headlineMedium),
         ],
-      ),
+        if (project.subtitle.trim().isNotEmpty) ...[
+          SizedBox(height: compact ? 16 : 8),
+          Text(project.subtitle, style: theme.bodyMedium),
+        ],
+        if (project.description.trim().isNotEmpty) ...[
+          SizedBox(height: gap),
+          // The surrounding SelectionArea handles mobile text selection.
+          if (compact)
+            Text(project.description, style: theme.bodyMedium)
+          else
+            SelectableText(project.description, style: theme.bodyLarge),
+        ],
+        SizedBox(height: gap),
+        if (project.role.trim().isNotEmpty)
+          MetaBlock(label: 'ROLE', value: project.role),
+        if (tech.isNotEmpty) MetaBlock(label: 'TECH', value: tech),
+        if (!compact) const SizedBox(height: 8),
+        for (final item in project.highlights)
+          if (item.trim().isNotEmpty) BulletLine(text: item),
+        if (!compact) const SizedBox(height: 14),
+        _ProjectLinks(project: project),
+      ],
     );
   }
 }
 
 class _MobileProjectTile extends StatelessWidget {
-  const _MobileProjectTile({required this.project});
+  const _MobileProjectTile({super.key, required this.project});
 
   final ProjectItem project;
 
@@ -274,23 +296,25 @@ class _MobileProjectTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
           clipBehavior: Clip.antiAlias,
           child: ExpansionTile(
+            expansionAnimationStyle: MediaQuery.disableAnimationsOf(context)
+                ? AnimationStyle.noAnimation
+                : const AnimationStyle(
+                    duration: Duration(milliseconds: 320),
+                    curve: Curves.easeInOut,
+                  ),
+            expandedAlignment: AlignmentDirectional.centerStart,
+            expandedCrossAxisAlignment: CrossAxisAlignment.start,
             tilePadding: const EdgeInsets.symmetric(
               horizontal: 16,
               vertical: 8,
             ),
             childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 18),
             title: Text(project.title),
-            subtitle: Text('${project.category.label} / ${project.status}'),
+            subtitle: Text(_projectSummary(project)),
             children: [
-              const ImagePlaceholder(label: 'PROJECT\nIMAGE', height: 150),
-              const SizedBox(height: 16),
-              SelectableText(
-                project.description,
-                style: Theme.of(context).textTheme.bodyMedium,
+              RepaintBoundary(
+                child: _ProjectDetails(project: project, compact: true),
               ),
-              const SizedBox(height: 14),
-              MetaBlock(label: 'TECH', value: project.techStack.join(' / ')),
-              _ProjectLinks(project: project),
             ],
           ),
         ),
