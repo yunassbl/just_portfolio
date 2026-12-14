@@ -74,10 +74,7 @@ class MobileSectionHeader extends StatelessWidget {
     final total = sections.length.toString().padLeft(2, '0');
 
     return DecoratedBox(
-      decoration: BoxDecoration(
-        color: AppTheme.background.withValues(alpha: 0.92),
-        border: const Border(bottom: BorderSide(color: AppTheme.border)),
-      ),
+      decoration: const BoxDecoration(color: AppTheme.background),
       child: SafeArea(
         bottom: false,
         child: Padding(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:just_portfolio/features/home/data/portfolio_data.dart';
 import 'package:just_portfolio/features/home/presentation/sections/portfolio_about_section.dart';
 import 'package:just_portfolio/features/home/presentation/sections/portfolio_capabilities_section.dart';
@@ -24,6 +25,7 @@ class BrandHomePage extends StatefulWidget {
 
 class _BrandHomePageState extends State<BrandHomePage> {
   final _scrollController = ScrollController();
+  final _mobileHeaderKey = GlobalKey();
   final _activeIndex = ValueNotifier<int>(0);
   final _progress = ValueNotifier<double>(0);
   final Map<PortfolioSection, GlobalKey> _sectionKeys = {};
@@ -87,15 +89,17 @@ class _BrandHomePageState extends State<BrandHomePage> {
   }
 
   Future<void> _scrollToSection(PortfolioSection id) async {
-    final targetContext = _sectionKeys[id]?.currentContext;
-    if (targetContext == null) return;
-    await Scrollable.ensureVisible(
-      targetContext,
+    final target = _sectionKeys[id]?.currentContext?.findRenderObject();
+    if (target == null || !_scrollController.hasClients) return;
+    final viewport = RenderAbstractViewport.of(target);
+    // The mobile header overlays the scroll view, including the safe area.
+    final headerHeight = _mobileHeaderKey.currentContext?.size?.height ?? 0;
+    await _scrollController.position.moveTo(
+      viewport.getOffsetToReveal(target, 0).offset - headerHeight,
       duration: MediaQuery.disableAnimationsOf(context)
           ? Duration.zero
           : const Duration(milliseconds: 460),
       curve: Curves.easeOutCubic,
-      alignment: 0,
     );
   }
 
@@ -134,6 +138,7 @@ class _BrandHomePageState extends State<BrandHomePage> {
                     );
                   }
                   return MobileSectionHeader(
+                    key: _mobileHeaderKey,
                     sections: widget.sections,
                     activeIndex: activeIndex,
                     progress: progress,

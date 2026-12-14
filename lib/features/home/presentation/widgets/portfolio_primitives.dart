@@ -204,6 +204,7 @@ class ExternalLinkText extends StatelessWidget {
     return TextButton(
       onPressed: uri == null ? null : () => _open(uri),
       style: TextButton.styleFrom(
+        alignment: AlignmentDirectional.centerStart,
         padding: EdgeInsets.zero,
         minimumSize: const Size(0, 32),
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,

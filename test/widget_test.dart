@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:just_portfolio/app/app.dart';
+import 'package:just_portfolio/app/theme/app_theme.dart';
 import 'package:just_portfolio/features/home/data/portfolio_data.dart';
 import 'package:just_portfolio/features/home/presentation/sections/portfolio_capabilities_section.dart';
 import 'package:just_portfolio/features/home/presentation/sections/portfolio_contact_section.dart';
@@ -59,6 +60,64 @@ void expectSections(WidgetTester tester, List<SectionIndexItem> sections) {
 
 void main() {
   configureStrictHitTesting();
+
+  testWidgets('모바일 헤더에는 불투명한 배경과 진행 막대 하나만 표시한다', (tester) async {
+    await pumpTestApp(
+      tester,
+      AppBrandSite(content: fixtureData()),
+      size: const Size(390, 844),
+    );
+    final header = find.byType(MobileSectionHeader);
+    final background = tester.widget<DecoratedBox>(
+      find.descendant(of: header, matching: find.byType(DecoratedBox)).first,
+    );
+    final decoration = background.decoration as BoxDecoration;
+    expect(decoration.border, isNull);
+    expect(decoration.color, AppTheme.background);
+    expect(decoration.color!.a, 1);
+    expect(
+      find.descendant(of: header, matching: find.byType(Divider)),
+      findsNothing,
+    );
+
+    final bar = find.descendant(
+      of: header,
+      matching: find.byType(LinearProgressIndicator),
+    );
+    expect(bar, findsOneWidget);
+    expect(tester.getRect(bar).left, 18);
+    expect(tester.getRect(bar).right, 390 - 18);
+    expect(tester.getSize(bar).height, 1);
+    final indicator = tester.widget<LinearProgressIndicator>(bar);
+    expect(indicator.backgroundColor, AppTheme.border);
+    expect(indicator.valueColor!.value, AppTheme.primary);
+    expect(indicator.value, 0);
+
+    final position = Scrollable.of(
+      tester.element(find.text('프로젝트 보기')),
+    ).position;
+    position.jumpTo(230);
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<LinearProgressIndicator>(bar).value,
+      closeTo(230 / position.maxScrollExtent, 0.0001),
+    );
+    position.jumpTo(position.maxScrollExtent);
+    await tester.pumpAndSettle();
+    expect(tester.widget<LinearProgressIndicator>(bar).value, 1);
+    final total = fixtureSections.length.toString().padLeft(2, '0');
+    expect(
+      find.descendant(of: header, matching: find.text('$total / $total')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: header,
+        matching: find.text(fixtureSections.last.label),
+      ),
+      findsOneWidget,
+    );
+  });
 
   testWidgets('고정 데이터가 앱 제목과 모든 화면 영역에 전달된다', (tester) async {
     final data = fixtureData();
@@ -211,23 +270,94 @@ void main() {
           SectionIndexItem(id: PortfolioSection.projects, label: '작업'),
           SectionIndexItem(id: PortfolioSection.about, label: '소개'),
         ];
+        // The third tile makes the project section tall enough to expose
+        // header overlap instead of centering the heading in spare space.
+        const projects = [
+          ...fixtureProjects,
+          ProjectItem(
+            id: 'fixture-extra',
+            title: '추가 프로젝트',
+            subtitle: '',
+            category: ProjectCategory.experiment,
+            year: '2026',
+            status: '테스트',
+            description: '',
+            role: '',
+            techStack: [],
+            highlights: [],
+            githubUrl: '',
+            demoUrl: '',
+            storeUrl: '',
+          ),
+        ];
         await pumpTestApp(
           tester,
-          AppBrandSite(content: fixtureData(sections: sections)),
+          AppBrandSite(
+            content: fixtureData(sections: sections, projects: projects),
+          ),
           size: size,
         );
         final button = find.text(target.$2);
         await revealButton(tester, button);
         await tester.tap(button);
         await tester.pumpAndSettle();
-        expect(
-          tester.getTopLeft(find.byKey(ValueKey(target.$1))).dy,
-          closeTo(0, 1),
-        );
+        final section = find.byKey(ValueKey(target.$1));
+        if (size.width < 1000) {
+          final index = sections.indexWhere((item) => item.id == target.$1);
+          final heading = find.descendant(
+            of: section,
+            matching: find.byType(SectionHeading),
+          );
+          final headerBottom = tester
+              .getBottomLeft(find.byType(MobileSectionHeader))
+              .dy;
+          for (final text in [
+            (index + 1).toString().padLeft(2, '0'),
+            sections[index].label,
+          ]) {
+            final rect = tester.getRect(
+              find.descendant(of: heading, matching: find.text(text)),
+            );
+            expect(rect.top, greaterThanOrEqualTo(headerBottom), reason: text);
+            expect(rect.bottom, lessThanOrEqualTo(size.height), reason: text);
+          }
+        } else {
+          expect(tester.getTopLeft(section).dy, closeTo(0, 1));
+        }
         expect(tester.takeException(), isNull);
       });
     }
   }
+
+  testWidgets('F5 모바일 이동 애니메이션은 상단 안전 영역까지 포함한 헤더 아래에서 끝난다', (tester) async {
+    const size = Size(390, 844);
+    const inset = EdgeInsets.only(top: 60);
+    await pumpTestApp(
+      tester,
+      MediaQuery(
+        data: const MediaQueryData(
+          size: size,
+          padding: inset,
+          viewPadding: inset,
+        ),
+        child: AppBrandSite(content: fixtureData()),
+      ),
+      size: size,
+    );
+    final button = find.text('프로젝트 보기');
+    await revealButton(tester, button);
+    final section = find.byKey(const ValueKey(PortfolioSection.projects));
+    final headerBottom = tester
+        .getBottomLeft(find.byType(MobileSectionHeader))
+        .dy;
+    expect(headerBottom, greaterThan(inset.top));
+    await tester.tap(button);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(tester.getTopLeft(section).dy, greaterThan(headerBottom));
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(section).dy, closeTo(headerBottom, 1));
+  });
 
   testWidgets('F5 데스크톱 메뉴는 ID로 목적지에 이동한다', (tester) async {
     const sections = [
