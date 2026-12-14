@@ -1,5 +1,8 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:just_portfolio/app/startup.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/scroll_reveal.dart';
 
 const _mobileSize = Size(390, 844);
@@ -13,7 +16,11 @@ class _RevealFixture {
   final childHeight = ValueNotifier<double>(60);
   var builds = 0;
 
-  Future<void> mount(WidgetTester tester, {Duration delay = _delay}) async {
+  Future<void> mount(
+    WidgetTester tester, {
+    Duration delay = _delay,
+    Future<void>? loading,
+  }) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = _mobileSize;
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -25,53 +32,53 @@ class _RevealFixture {
       reduceMotion.dispose();
       childHeight.dispose();
     });
-    await tester.pumpWidget(
-      MediaQuery.fromView(
-        view: tester.view,
-        child: ValueListenableBuilder<bool>(
-          valueListenable: reduceMotion,
-          builder: (context, reduceMotion, child) => MediaQuery(
-            data: MediaQuery.of(
-              context,
-            ).copyWith(disableAnimations: reduceMotion),
-            child: child!,
-          ),
-          child: Directionality(
-            textDirection: TextDirection.ltr,
-            child: SingleChildScrollView(
-              controller: controller,
-              child: Column(
-                children: [
-                  ValueListenableBuilder<double>(
-                    valueListenable: leadingHeight,
-                    builder: (context, height, child) =>
-                        SizedBox(height: height),
-                  ),
-                  Builder(
-                    builder: (context) {
-                      builds++;
-                      return ScrollReveal(
-                        controller: controller,
-                        delay: delay,
-                        duration: _duration,
-                        child: ValueListenableBuilder<double>(
-                          valueListenable: childHeight,
-                          builder: (context, height, child) => SizedBox(
-                            height: height,
-                            width: 100,
-                            child: const ColoredBox(color: Colors.orange),
-                          ),
+    final content = MediaQuery.fromView(
+      view: tester.view,
+      child: ValueListenableBuilder<bool>(
+        valueListenable: reduceMotion,
+        builder: (context, reduceMotion, child) => MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(disableAnimations: reduceMotion),
+          child: child!,
+        ),
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: SingleChildScrollView(
+            controller: controller,
+            child: Column(
+              children: [
+                ValueListenableBuilder<double>(
+                  valueListenable: leadingHeight,
+                  builder: (context, height, child) => SizedBox(height: height),
+                ),
+                Builder(
+                  builder: (context) {
+                    builds++;
+                    return ScrollReveal(
+                      controller: controller,
+                      delay: delay,
+                      duration: _duration,
+                      child: ValueListenableBuilder<double>(
+                        valueListenable: childHeight,
+                        builder: (context, height, child) => SizedBox(
+                          height: height,
+                          width: 100,
+                          child: const ColoredBox(color: Colors.orange),
                         ),
-                      );
-                    },
-                  ),
-                  const SizedBox(height: 1000),
-                ],
-              ),
+                      ),
+                    );
+                  },
+                ),
+                const SizedBox(height: 1000),
+              ],
             ),
           ),
         ),
       ),
+    );
+    await tester.pumpWidget(
+      loading == null ? content : Startup(loading: loading, child: content),
     );
     expect(
       MediaQuery.of(
@@ -116,6 +123,62 @@ Future<void> _finishReveal(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('로딩 중에도 배치하고 화면이 걷힌 뒤에 등장 지연을 시작한다', (tester) async {
+    final cover = Completer<void>();
+    final fixture = _RevealFixture()..leadingHeight.value = 680;
+    await fixture.mount(tester, loading: cover.future);
+    expect(tester.getSize(find.byType(ScrollReveal)).height, 60);
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(_duration);
+    expect(_opacity(tester), 0);
+    expect(tester.binding.hasScheduledFrame, isFalse);
+
+    cover.complete();
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 299));
+    expect(
+      tester.widget<AnimatedOpacity>(find.byType(AnimatedOpacity)).opacity,
+      0,
+    );
+    await tester.pump(const Duration(milliseconds: 1));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(_opacity(tester), inExclusiveRange(0, 1));
+    await tester.pump(_duration);
+    expect(_opacity(tester), 1);
+  });
+
+  testWidgets('로딩 중 기준 밖으로 밀린 요소는 해제 후 스크롤로 진입할 때 등장한다', (tester) async {
+    final cover = Completer<void>();
+    final fixture = _RevealFixture()..leadingHeight.value = 680;
+    await fixture.mount(tester, loading: cover.future);
+    fixture.leadingHeight.value = 900;
+    await tester.pump();
+    cover.complete();
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(_duration);
+    expect(_opacity(tester), 0);
+    fixture.controller.jumpTo(250);
+    await tester.pump();
+    await _finishReveal(tester);
+  });
+
+  testWidgets('모션 줄이기는 로딩 중에도 최종 위치에 배치하고 해제 후 다시 숨지 않는다', (tester) async {
+    final cover = Completer<void>();
+    final fixture = _RevealFixture()..reduceMotion.value = true;
+    await fixture.mount(tester, loading: cover.future);
+    expect(find.byType(AnimatedOpacity), findsNothing);
+    expect(find.byType(Transform), findsNothing);
+    cover.complete();
+    await tester.pump();
+    fixture.reduceMotion.value = false;
+    await tester.pump();
+    expect(_opacity(tester), 1);
+    expect(_translation(tester), 0);
+  });
+
   testWidgets('애니메이션을 켠 첫 진입은 지연 후 fade와 이동을 완료한다', (tester) async {
     final fixture = _RevealFixture()..leadingHeight.value = 680;
     await fixture.mount(tester);

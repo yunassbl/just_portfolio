@@ -176,6 +176,15 @@ static const List<SectionIndexItem> sections = [
 - [`web/manifest.json`](web/manifest.json)에서 앱 이름, 설명, 아이콘, 테마 색을 바꿔요.
 - 기본 아이콘은 Flutter 기본 아이콘이에요. 공개 전에 내 아이콘으로 바꾸는 걸 추천해요.
 
+### 처음 열 때 나오는 로딩 화면
+
+처음 열면 앱과 한글 글꼴이 준비될 때까지 사이트 배경색 화면 가운데에 주황 선이 움직여요. 한글 글꼴이 늦게 도착해서 글자가 잠깐 네모(☒)로 보이는 걸 가려 주는 화면이에요.
+
+- 색은 [`web/index.html`](web/index.html) 위쪽 `<style>`에서 바꿔요. 배경 `#080808`은 `html, body`와 `#startup` 두 곳에 있고, 선 바탕은 `#2b2926`, 움직이는 조각은 `#ff8a3d`예요.
+- [`app_theme.dart`](lib/app/theme/app_theme.dart)의 `background`·`border`·`primary`를 바꿨다면 여기 배경·선 바탕·움직이는 조각도 같은 값으로 맞춰요. 배경이 다르면 로딩 화면이 걷힐 때 색이 휙 바뀌어 보여요.
+- 글꼴을 끝내 못 받아도 첫 화면이 뜨고 약 3초 뒤에는 걷혀요. 앱이 아예 안 뜨면 약 10초 뒤에 걷혀요.
+- 그 아래 `<script>`와 `viewport` 줄은 앱 코드(`lib/app/startup*.dart`)와 맞물려 있어서 그대로 두는 걸 추천해요.
+
 ## 자동 검사와 배포
 
 [`.github/workflows/portfolio.yml`](.github/workflows/portfolio.yml)이 검사와 배포를 맡아요.
@@ -221,6 +230,7 @@ flutter build web --release --base-href /REPOSITORY_NAME/
 - 기능 테스트는 [`test/fixtures/portfolio_fixtures.dart`](test/fixtures/portfolio_fixtures.dart)의 고정 데이터를 써요. 그래서 내 콘텐츠를 고쳐도 테스트 데이터는 안 고쳐도 돼요.
 - [`test/portfolio_content_test.dart`](test/portfolio_content_test.dart)는 실제 콘텐츠의 섹션·프로젝트 ID 중복과 모바일·데스크톱 화면 오류를 검사해요.
 - 안 쓰는 연락처나 프로젝트를 비우고 섹션을 지우거나 순서를 바꾸는 건 괜찮아요. ID만 겹치지 않게 해요.
+- [`test/web/startup.js`](test/web/startup.js)는 로딩 화면의 시간 규칙을 확인하는 브라우저 검사예요. `flutter test`와 Actions에서는 돌지 않아요. `web/index.html`의 로딩 화면 스크립트를 고쳤을 때만 파일 맨 위 주석대로 직접 돌려요.
 
 ### SDK와 Actions 버전을 바꿀 때
 
@@ -286,6 +296,7 @@ lib/
   main.dart                      앱 시작
   app/
     app.dart                     앱 설정과 콘텐츠 연결
+    startup*.dart                첫 로딩 화면과 앱 연결
     theme/app_theme.dart         색과 글씨 스타일
   features/home/
     data/
@@ -296,7 +307,7 @@ lib/
       sections/                  섹션 7개 화면
       widgets/                   메뉴, 스크롤 등장 효과 같은 공용 부품
 test/                            자동 테스트
-web/                             웹 제목, 설명, 아이콘
+web/                             웹 제목, 설명, 아이콘, 첫 로딩 화면
 .github/                         자동 검사·배포 설정
 docs/images/                     이 문서의 스크린샷
 ```
@@ -336,7 +347,7 @@ docs/images/                     이 문서의 스크린샷
 
 ### 영어 사이트로 쓸 수 있어요?
 
-콘텐츠 파일의 글은 영어로 써도 돼요. 다만 위에 적은 고정 문구는 한국어라서 같이 바꿔야 하고, `web/index.html`의 `lang="ko"`도 바꿔요.
+콘텐츠 파일의 글은 영어로 써도 돼요. 다만 위에 적은 고정 문구는 한국어라서 같이 바꿔야 하고, `web/index.html`의 `lang="ko"`와 로딩 화면의 `aria-label="불러오는 중"`도 바꿔요.
 
 ### 처음 열 때 느리거나 검색에 잘 안 나와요.
 

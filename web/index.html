@@ -17,6 +17,8 @@
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
+  <!-- Match Flutter's full-page viewport before the engine replaces this tag. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" flt-viewport>
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="description" content="이름, 소개, 프로젝트와 연락처를 자유롭게 바꿔 사용할 수 있는 포트폴리오 템플릿.">
   <meta name="theme-color" content="#080808">
@@ -34,8 +36,125 @@
 
   <title>Portfolio Template</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { background: #080808; }
+    #startup {
+      position: fixed;
+      inset: 0;
+      z-index: 2147483647;
+      display: grid;
+      place-items: center;
+      background: #080808;
+      transition: opacity 250ms ease-out;
+    }
+    #startup.leaving {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #startup > span {
+      width: 160px;
+      height: 2px;
+      background: #2b2926;
+      overflow: hidden;
+      animation: appear 150ms 300ms backwards;
+    }
+    #startup.leaving > span { animation-play-state: paused; }
+    #startup > span::before {
+      display: block;
+      content: "";
+      height: 100%;
+      width: 40%;
+      background: #ff8a3d;
+      transform: translateX(75%);
+      animation: sweep 1.2s ease-in-out 300ms infinite;
+    }
+    @keyframes appear { from { opacity: 0; } }
+    @keyframes sweep {
+      from { transform: translateX(-100%); }
+      to { transform: translateX(250%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #startup { transition: none; }
+      #startup > span { animation-duration: 0s; }
+      #startup > span::before { animation: none; }
+    }
+  </style>
 </head>
 <body>
+  <div id="startup" role="status" aria-label="불러오는 중"><span></span></div>
+  <script>
+    (() => {
+      const cover = document.getElementById('startup');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const originalFetch = window.fetch;
+      const pending = new Set();
+      // Bound startup separately if Flutter never produces a first frame.
+      let deadline = setTimeout(remove, 10000);
+      let fontTimeout;
+      let received = 0;
+      let finish;
+      const done = new Promise(resolve => { finish = resolve; });
+
+      // CanvasKit fetches Noto subsets during layout. Track only those requests
+      // until Flutter has read each body, including a successful retry.
+      function trackFonts(url, ...options) {
+        const request = originalFetch.call(this, url, ...options);
+        if (typeof url !== 'string' || !url.startsWith('https://fonts.gstatic.com/s/noto')) {
+          return request;
+        }
+        pending.add(url);
+        return request.then(response => {
+          if (response.ok) {
+            const read = response.arrayBuffer.bind(response);
+            response.arrayBuffer = async () => {
+              const bytes = await read();
+              pending.delete(url);
+              received++;
+              return bytes;
+            };
+          }
+          return response;
+        });
+      }
+
+      function remove() {
+        clearTimeout(fontTimeout);
+        clearTimeout(deadline);
+        if (window.fetch === trackFonts) window.fetch = originalFetch;
+        delete window.portfolioStartup;
+        cover.remove();
+        finish();
+      }
+
+      function dismiss() {
+        if (!cover.isConnected || cover.classList.contains('leaving')) return;
+        clearTimeout(fontTimeout);
+        if (reduced.matches) return remove();
+        cover.addEventListener('transitionend', remove, {once: true});
+        cover.addEventListener('transitioncancel', remove, {once: true});
+        cover.classList.add('leaving');
+      }
+
+      function check(painted) {
+        if (!cover.isConnected || cover.classList.contains('leaving')) return;
+        // The first post-frame check starts the font budget. Later font
+        // notifications must never extend it.
+        if (fontTimeout === undefined) {
+          clearTimeout(deadline);
+          fontTimeout = setTimeout(dismiss, 2750);
+          deadline = setTimeout(remove, 3000);
+        }
+        // Layout queues new requests on a zero-delay timer. Don't let an older
+        // frame uncover text if more font data arrived in the meantime.
+        setTimeout(() => requestAnimationFrame(() => {
+          if (!pending.size && received === painted) dismiss();
+        }), 0);
+      }
+
+      window.portfolioStartup = {done, check, get received() { return received; }};
+      window.fetch = trackFonts;
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

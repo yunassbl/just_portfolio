@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:just_portfolio/app/startup.dart';
 
 class ScrollReveal extends StatefulWidget {
   const ScrollReveal({
@@ -28,6 +29,7 @@ class ScrollReveal extends StatefulWidget {
 class _ScrollRevealState extends State<ScrollReveal> {
   final _key = GlobalKey();
   Timer? _timer;
+  bool _ready = false;
   bool _visible = false;
   bool _visibilityCheckScheduled = false;
 
@@ -35,12 +37,12 @@ class _ScrollRevealState extends State<ScrollReveal> {
   void initState() {
     super.initState();
     widget.controller.addListener(_scheduleVisibilityCheck);
-    _scheduleVisibilityCheck();
   }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _ready = Startup.isReady(context);
     if (MediaQuery.maybeOf(context)?.disableAnimations ?? false) {
       _timer?.cancel();
       _timer = null;
@@ -67,7 +69,7 @@ class _ScrollRevealState extends State<ScrollReveal> {
   }
 
   void _scheduleVisibilityCheck() {
-    if (!mounted || _visible || _visibilityCheckScheduled) return;
+    if (!mounted || !_ready || _visible || _visibilityCheckScheduled) return;
     _visibilityCheckScheduled = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _visibilityCheckScheduled = false;
