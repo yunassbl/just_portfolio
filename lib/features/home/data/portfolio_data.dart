@@ -1,13 +1,73 @@
-enum ProjectCategory {
-  all('전체'),
-  mobileApp('앱'),
-  web('웹'),
-  automation('자동화'),
-  experiment('기타');
+enum ProjectCategory { all, mobileApp, web, automation, experiment }
 
-  const ProjectCategory(this.label);
+class PortfolioLabels {
+  const PortfolioLabels({
+    this.viewProjects = '',
+    this.contact = '',
+    this.caseStatus = '',
+    this.casePlatform = '',
+    this.caseRole = '',
+    this.caseProblem = '',
+    this.caseAnalysis = '',
+    this.caseDecision = '',
+    this.caseImplementation = '',
+    this.caseValidation = '',
+    this.caseResult = '',
+    this.projectRole = '',
+    this.projectTech = '',
+    this.githubLink = '',
+    this.demoLink = '',
+    this.storeLink = '',
+    this.categoryAll = '',
+    this.categoryMobileApp = '',
+    this.categoryWeb = '',
+    this.categoryAutomation = '',
+    this.categoryExperiment = '',
+    this.profileImage = '',
+    this.projectImage = '',
+    this.placeholderSuffix = '',
+    this.noSections = '',
+    this.noCapabilities = '',
+    this.noProjects = '',
+    this.noCategoryProjects = '',
+  });
 
-  final String label;
+  final String viewProjects;
+  final String contact;
+  final String caseStatus;
+  final String casePlatform;
+  final String caseRole;
+  final String caseProblem;
+  final String caseAnalysis;
+  final String caseDecision;
+  final String caseImplementation;
+  final String caseValidation;
+  final String caseResult;
+  final String projectRole;
+  final String projectTech;
+  final String githubLink;
+  final String demoLink;
+  final String storeLink;
+  final String categoryAll;
+  final String categoryMobileApp;
+  final String categoryWeb;
+  final String categoryAutomation;
+  final String categoryExperiment;
+  final String profileImage;
+  final String projectImage;
+  final String placeholderSuffix;
+  final String noSections;
+  final String noCapabilities;
+  final String noProjects;
+  final String noCategoryProjects;
+
+  String categoryName(ProjectCategory category) => switch (category) {
+    ProjectCategory.all => categoryAll,
+    ProjectCategory.mobileApp => categoryMobileApp,
+    ProjectCategory.web => categoryWeb,
+    ProjectCategory.automation => categoryAutomation,
+    ProjectCategory.experiment => categoryExperiment,
+  };
 }
 
 enum PortfolioSection {
@@ -128,6 +188,7 @@ class ContactItem {
 
 class PortfolioData {
   const PortfolioData({
+    this.labels = const PortfolioLabels(),
     this.siteTitle = '',
     this.name = '',
     this.role = '',
@@ -147,6 +208,7 @@ class PortfolioData {
     this.creditLine2 = '',
   });
 
+  final PortfolioLabels labels;
   final String siteTitle;
   final String name;
   final String role;

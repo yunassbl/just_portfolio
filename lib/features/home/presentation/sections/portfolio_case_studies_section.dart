@@ -9,10 +9,12 @@ class PortfolioCaseStudiesSection extends StatelessWidget {
   const PortfolioCaseStudiesSection({
     super.key,
     required this.controller,
+    required this.labels,
     required this.caseStudies,
   });
 
   final ScrollController controller;
+  final PortfolioLabels labels;
   final List<CaseStudy> caseStudies;
 
   @override
@@ -26,7 +28,7 @@ class PortfolioCaseStudiesSection extends StatelessWidget {
             delay: Duration(milliseconds: 110 + (index * 80)),
             child: Padding(
               padding: const EdgeInsets.only(bottom: 22),
-              child: _CaseFile(study: study),
+              child: _CaseFile(study: study, labels: labels),
             ),
           ),
       ],
@@ -35,9 +37,10 @@ class PortfolioCaseStudiesSection extends StatelessWidget {
 }
 
 class _CaseFile extends StatelessWidget {
-  const _CaseFile({required this.study});
+  const _CaseFile({required this.study, required this.labels});
 
   final CaseStudy study;
+  final PortfolioLabels labels;
 
   @override
   Widget build(BuildContext context) {
@@ -46,8 +49,8 @@ class _CaseFile extends StatelessWidget {
       child: LayoutBuilder(
         builder: (context, constraints) {
           final wide = constraints.maxWidth >= 760;
-          final meta = _CaseMeta(study: study);
-          final body = _CaseBody(study: study);
+          final meta = _CaseMeta(study: study, labels: labels);
+          final body = _CaseBody(study: study, labels: labels);
 
           if (!wide) {
             return Column(
@@ -71,9 +74,10 @@ class _CaseFile extends StatelessWidget {
 }
 
 class _CaseMeta extends StatelessWidget {
-  const _CaseMeta({required this.study});
+  const _CaseMeta({required this.study, required this.labels});
 
   final CaseStudy study;
+  final PortfolioLabels labels;
 
   @override
   Widget build(BuildContext context) {
@@ -98,30 +102,34 @@ class _CaseMeta extends StatelessWidget {
           style: Theme.of(context).textTheme.bodyMedium,
         ),
         const SizedBox(height: 28),
-        MetaBlock(label: 'STATUS', value: study.status),
-        MetaBlock(label: 'PLATFORM', value: study.platform),
-        MetaBlock(label: 'ROLE', value: study.role),
+        MetaBlock(label: labels.caseStatus, value: study.status),
+        MetaBlock(label: labels.casePlatform, value: study.platform),
+        MetaBlock(label: labels.caseRole, value: study.role),
       ],
     );
   }
 }
 
 class _CaseBody extends StatelessWidget {
-  const _CaseBody({required this.study});
+  const _CaseBody({required this.study, required this.labels});
 
   final CaseStudy study;
+  final PortfolioLabels labels;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _CaseDetail(label: '문제', text: study.problem),
-        _CaseDetail(label: '원인 분석', text: study.analysis),
-        _CaseDetail(label: '접근 방향', text: study.decision),
-        _CaseDetail(label: '실행', text: study.implementation),
-        _CaseDetail(label: '검증', text: study.validation),
-        _CaseDetail(label: '결과', text: study.result),
+        _CaseDetail(label: labels.caseProblem, text: study.problem),
+        _CaseDetail(label: labels.caseAnalysis, text: study.analysis),
+        _CaseDetail(label: labels.caseDecision, text: study.decision),
+        _CaseDetail(
+          label: labels.caseImplementation,
+          text: study.implementation,
+        ),
+        _CaseDetail(label: labels.caseValidation, text: study.validation),
+        _CaseDetail(label: labels.caseResult, text: study.result),
       ],
     );
   }

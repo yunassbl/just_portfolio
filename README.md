@@ -126,6 +126,7 @@ static const resumeUrl = '';
 | 프로젝트               | `projects`                                                               |
 | 기술·도구              | `techStackGroups`                                                        |
 | 마지막 인사와 크레딧   | `contactMessage`, `contactMessageAccent`, `creditLine1`, `creditLine2`   |
+| 버튼과 항목 이름       | `labels`                                                                 |
 
 ### 프로젝트
 
@@ -138,6 +139,8 @@ static const resumeUrl = '';
   | `ProjectCategory.web`          | 웹        |
   | `ProjectCategory.automation`   | 자동화    |
   | `ProjectCategory.experiment`   | 기타      |
+
+  필터와 목록에 보이는 이름은 [`labels`](#버튼과-항목-이름)에서 바꿔요. `ProjectCategory.web` 같은 값은 필터와 연결돼 있어서 그대로 둬요.
 
 - `githubUrl`, `demoUrl`, `storeUrl` 중 빈 문자열 `''`로 둔 링크는 표시하지 않아요.
 - 프로젝트가 하나도 없거나 고른 카테고리가 비어 있어도 안내 문구가 나와요.
@@ -159,6 +162,35 @@ static const List<SectionIndexItem> sections = [
 - 각 `id`는 한 번만 써요.
 - 프로젝트(`projects`)나 연락처(`contact`) 섹션을 빼면 첫 화면의 해당 이동 버튼도 숨겨져요.
 - 데스크톱과 모바일 모두 자유롭게 스크롤해요. 섹션 높이를 화면에 고정하지 않아요.
+
+### 버튼과 항목 이름
+
+첫 화면 버튼, 대표 사례와 프로젝트의 항목 이름, 카테고리 이름, 내용이 없을 때 나오는 안내 문구는 같은 파일 아래쪽 `labels`에서 바꿔요. 화면 코드는 안 고쳐도 돼요.
+
+```dart
+static const labels = PortfolioLabels(
+  // 첫 화면 버튼
+  viewProjects: '프로젝트 보기',
+  contact: '연락하기',
+  // ...
+);
+```
+
+| 화면 위치                     | 값                                                                                                  |
+| ----------------------------- | --------------------------------------------------------------------------------------------------- |
+| 첫 화면 버튼                  | `viewProjects`, `contact`                                                                           |
+| 대표 사례 정보 (STATUS 등)    | `caseStatus`, `casePlatform`, `caseRole`                                                            |
+| 대표 사례 본문 제목 (문제 등) | `caseProblem`, `caseAnalysis`, `caseDecision`, `caseImplementation`, `caseValidation`, `caseResult` |
+| 프로젝트 상세 (ROLE·TECH)     | `projectRole`, `projectTech`                                                                        |
+| 프로젝트 링크 (GitHub 등)     | `githubLink`, `demoLink`, `storeLink`                                                               |
+| 카테고리 필터와 목록          | `categoryAll`, `categoryMobileApp`, `categoryWeb`, `categoryAutomation`, `categoryExperiment`       |
+| 이미지 자리 표시              | `profileImage`, `projectImage`                                                                      |
+| 화면 읽기 프로그램용 덧말     | `placeholderSuffix` (이미지 자리 표시 뒤에 붙여 읽어요)                                             |
+| 내용이 없을 때                | `noSections`, `noCapabilities`, `noProjects`, `noCategoryProjects`                                  |
+
+- 따옴표 안 글자만 바꾸고 `viewProjects:` 같은 왼쪽 이름은 그대로 둬요.
+- 대표 사례의 `caseRole`과 프로젝트의 `projectRole`은 따로 있어서 다르게 써도 돼요.
+- 이 기능이 생기기 전에 만든 저장소에 새 화면 코드만 가져오면 `labels`가 없어서 버튼과 항목 이름이 빈칸으로 나와요. 이 템플릿의 `labels` 묶음과 `data` 안의 `labels: labels,` 줄을 내 콘텐츠 파일에 같이 옮겨 와요.
 
 ### 문장 쓸 때 팁
 
@@ -256,6 +288,7 @@ flutter build web --release --base-href /REPOSITORY_NAME/
 - 기능 테스트는 [`test/fixtures/portfolio_fixtures.dart`](test/fixtures/portfolio_fixtures.dart)의 고정 데이터를 써요. 그래서 내 콘텐츠를 고쳐도 테스트 데이터는 안 고쳐도 돼요.
 - [`test/portfolio_content_test.dart`](test/portfolio_content_test.dart)는 실제 콘텐츠의 섹션·프로젝트 ID 중복과 모바일·데스크톱 화면 오류를 검사해요.
 - 안 쓰는 연락처나 프로젝트를 비우고 섹션을 지우거나 순서를 바꾸는 건 괜찮아요. ID만 겹치지 않게 해요.
+- [`test/label_source_test.dart`](test/label_source_test.dart)는 화면 코드(`lib/features/home`)에 글자가 직접 들어가면 막아요. 화면에 보이는 글은 모두 콘텐츠 파일에서 오게 하려는 검사예요. 콘텐츠 파일만 고칠 때는 신경 안 써도 돼요. 화면 코드를 직접 고쳐서 글자를 넣었고 이 검사가 필요 없다면 이 파일을 지워도 돼요.
 - [`test/web/startup.js`](test/web/startup.js)는 로딩 화면의 시간 규칙을 확인하는 브라우저 검사예요. `flutter test`와 Actions에서는 돌지 않아요. `web/index.html`의 로딩 화면 스크립트를 고쳤을 때만 파일 맨 위 주석대로 직접 돌려요.
 
 ### SDK와 Actions 버전을 바꿀 때
@@ -346,6 +379,7 @@ docs/images/                     이 문서의 스크린샷
 
 - **Analyze 단계 실패**: 따옴표나 쉼표가 빠졌을 가능성이 커요. 마지막으로 고친 줄부터 확인해요.
 - **Test 단계 실패**: 섹션이나 프로젝트 `id`가 겹치지 않는지 확인해요.
+  - 로그에 `화면 문구는 portfolio_content.dart에서 전달하세요`가 보이면 화면 코드(`lib/features/home`)에 글자를 직접 넣은 거예요. 아래 [테스트는 이렇게 나뉘어 있어요](#테스트는-이렇게-나뉘어-있어요)를 봐요.
   - 로그에 `Shell subprocess crashed`가 보이면 내 수정 때문이 아니라 GitHub 실행 환경에서 테스트 프로그램이 갑자기 꺼진 걸 수 있어요. 실행 페이지 오른쪽 위 **Re-run jobs** → **Re-run failed jobs**로 다시 돌려 봐요. 다시 해도 같으면 이슈로 알려 주세요.
 - **Check Pages publishing source 단계 실패**: Pages 설정을 읽지 못한 경우예요. 잠시 뒤 **Re-run jobs**로 다시 돌려 보고, 계속되면 이슈로 알려 주세요.
 - **Deploy Pages 단계 실패**: 잠시 뒤 **Re-run jobs**로 다시 돌려 봐요. 계속되면 이슈로 알려 주세요.
@@ -358,11 +392,7 @@ docs/images/                     이 문서의 스크린샷
 
 ### 버튼 이름이나 카테고리 이름도 바꾸고 싶어요.
 
-몇몇 고정 문구는 콘텐츠 파일이 아니라 화면 코드에 있어요.
-
-- 첫 화면 버튼 `프로젝트 보기`, `연락하기`: [`portfolio_intro_section.dart`](lib/features/home/presentation/sections/portfolio_intro_section.dart)
-- 대표 사례의 항목 이름(`문제`, `원인 분석` 등): [`portfolio_case_studies_section.dart`](lib/features/home/presentation/sections/portfolio_case_studies_section.dart)
-- 프로젝트 카테고리 이름(`앱`, `웹` 등): [`portfolio_data.dart`](lib/features/home/data/portfolio_data.dart)의 `ProjectCategory` 괄호 안 글자
+콘텐츠 파일의 `labels`에서 바꿔요. 첫 화면 버튼, 대표 사례·프로젝트의 항목 이름, 카테고리 이름, 빈 상태 안내 문구가 다 거기 있어요. 어떤 값이 어디에 나오는지는 [버튼과 항목 이름](#버튼과-항목-이름)에 정리해 뒀어요.
 
 ### 프로필이나 프로젝트 사진을 넣고 싶어요.
 
@@ -374,7 +404,13 @@ docs/images/                     이 문서의 스크린샷
 
 ### 영어 사이트로 쓸 수 있어요?
 
-콘텐츠 파일의 글은 영어로 써도 돼요. 다만 위에 적은 고정 문구는 한국어라서 같이 바꿔야 하고, `web/index.html`의 `lang="ko"`와 로딩 화면의 `aria-label="불러오는 중"`도 바꿔요.
+돼요. 콘텐츠 파일의 글과 `labels`를 영어로 바꾸면 화면은 다 바뀌어요. 화면 코드는 안 고쳐도 돼요.
+
+앱 밖에 있는 한국어도 같이 바꿔요.
+
+- [`web/index.html`](web/index.html): `lang="ko"` → `lang="en"`, 페이지 설명(`description`), 로딩 화면의 `aria-label="불러오는 중"`
+- [`web/manifest.json`](web/manifest.json): `description`
+- 링크 미리보기 태그를 넣었다면 그 문구도 바꿔요.
 
 ### 처음 열 때 느리거나 검색에 잘 안 나와요.
 

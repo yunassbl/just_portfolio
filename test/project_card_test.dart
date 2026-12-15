@@ -44,7 +44,7 @@ void main() {
     testWidgets('프로젝트 연도와 상세 정보 순서가 화면 폭에 관계없이 일치한다: $width', (tester) async {
       await _showProjects(tester, width);
       final summary = find.text(
-        '${project.category.label} / ${project.year} / ${project.status}',
+        '${fixtureLabels.categoryMobileApp} / ${project.year} / ${project.status}',
       );
       expect(summary, findsOneWidget);
       if (width == 390) {
@@ -124,6 +124,7 @@ void main() {
             controller: controller,
             child: PortfolioProjectArchiveSection(
               controller: controller,
+              labels: fixtureLabels,
               projects: fixtureProjects,
             ),
           ),
@@ -219,7 +220,7 @@ void main() {
     await _showProjects(tester, 390);
     await _tap(tester, project.title);
     expect(find.text(project.description), findsOneWidget);
-    await _tap(tester, ProjectCategory.web.label);
+    await _tap(tester, fixtureLabels.categoryWeb);
     final web = fixtureProjects.last;
     expect(find.text(web.title), findsOneWidget);
     expect(find.text(web.description), findsNothing);

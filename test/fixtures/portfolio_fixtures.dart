@@ -1,5 +1,36 @@
 import 'package:just_portfolio/features/home/data/portfolio_data.dart';
 
+const fixtureLabels = PortfolioLabels(
+  viewProjects: '프로젝트 보기',
+  contact: '연락하기',
+  caseStatus: 'STATUS',
+  casePlatform: 'PLATFORM',
+  caseRole: 'ROLE',
+  caseProblem: '문제',
+  caseAnalysis: '원인 분석',
+  caseDecision: '접근 방향',
+  caseImplementation: '실행',
+  caseValidation: '검증',
+  caseResult: '결과',
+  projectRole: 'ROLE',
+  projectTech: 'TECH',
+  githubLink: 'GitHub',
+  demoLink: '데모',
+  storeLink: '스토어',
+  categoryAll: '전체',
+  categoryMobileApp: '앱',
+  categoryWeb: '웹',
+  categoryAutomation: '자동화',
+  categoryExperiment: '기타',
+  profileImage: 'PROFILE\nIMAGE',
+  projectImage: 'PROJECT\nIMAGE',
+  placeholderSuffix: 'placeholder',
+  noSections: '표시할 섹션이 없습니다.',
+  noCapabilities: '아직 등록된 역량이 없습니다.',
+  noProjects: '아직 등록된 프로젝트가 없습니다.',
+  noCategoryProjects: '이 카테고리에 등록된 프로젝트가 없습니다.',
+);
+
 const fixtureSections = [
   SectionIndexItem(id: PortfolioSection.intro, label: '테스트 시작'),
   SectionIndexItem(id: PortfolioSection.about, label: '테스트 소개'),
@@ -59,11 +90,13 @@ const fixtureContacts = [
 ];
 
 PortfolioData fixtureData({
+  PortfolioLabels labels = fixtureLabels,
   List<SectionIndexItem> sections = fixtureSections,
   List<ProjectItem> projects = fixtureProjects,
   List<Capability> capabilities = fixtureCapabilities,
   List<ContactItem> contacts = fixtureContacts,
 }) => PortfolioData(
+  labels: labels,
   siteTitle: '고정 테스트 사이트',
   name: '테스트 이름',
   role: '테스트 직무',

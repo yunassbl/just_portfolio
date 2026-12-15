@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:just_portfolio/features/home/data/portfolio_data.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/korean_text.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/portfolio_primitives.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/scroll_reveal.dart';
@@ -7,10 +8,12 @@ class PortfolioAboutSection extends StatelessWidget {
   const PortfolioAboutSection({
     super.key,
     required this.controller,
+    required this.labels,
     required this.paragraphs,
   });
 
   final ScrollController controller;
+  final PortfolioLabels labels;
   final List<String> paragraphs;
 
   @override
@@ -24,8 +27,9 @@ class PortfolioAboutSection extends StatelessWidget {
           child: LayoutBuilder(
             builder: (context, constraints) {
               final wide = constraints.maxWidth >= 760;
-              final profile = const ImagePlaceholder(
-                label: 'PROFILE\nIMAGE',
+              final profile = ImagePlaceholder(
+                label: labels.profileImage,
+                semanticsSuffix: labels.placeholderSuffix,
                 width: 180,
                 height: 220,
               );

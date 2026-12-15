@@ -9,10 +9,12 @@ class PortfolioCapabilitiesSection extends StatefulWidget {
   const PortfolioCapabilitiesSection({
     super.key,
     required this.controller,
+    required this.emptyMessage,
     required this.capabilities,
   });
 
   final ScrollController controller;
+  final String emptyMessage;
   final List<Capability> capabilities;
 
   @override
@@ -28,7 +30,7 @@ class _PortfolioCapabilitiesSectionState
   Widget build(BuildContext context) {
     if (widget.capabilities.isEmpty) {
       return KoreanText(
-        '아직 등록된 역량이 없습니다.',
+        widget.emptyMessage,
         style: Theme.of(context).textTheme.bodyLarge,
       );
     }

@@ -137,11 +137,13 @@ class ImagePlaceholder extends StatelessWidget {
   const ImagePlaceholder({
     super.key,
     required this.label,
+    required this.semanticsSuffix,
     this.width,
     this.height = 180,
   });
 
   final String label;
+  final String semanticsSuffix;
   final double? width;
   final double height;
 
@@ -149,7 +151,7 @@ class ImagePlaceholder extends StatelessWidget {
   Widget build(BuildContext context) {
     return Semantics(
       image: true,
-      label: '$label placeholder',
+      label: '$label $semanticsSuffix'.trim(),
       child: Container(
         width: width,
         height: height,

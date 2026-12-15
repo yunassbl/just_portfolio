@@ -180,7 +180,46 @@ class PortfolioContent {
   static const creditLine1 = 'BUILT WITH FLUTTER';
   static const creditLine2 = 'YOUR NAME / YOUR WORK';
 
+  // 버튼과 항목 이름을 바꾸려면 따옴표 안의 글자만 수정하세요.
+  static const labels = PortfolioLabels(
+    // 첫 화면 버튼
+    viewProjects: '프로젝트 보기',
+    contact: '연락하기',
+    // 대표 사례
+    caseStatus: 'STATUS',
+    casePlatform: 'PLATFORM',
+    caseRole: 'ROLE',
+    caseProblem: '문제',
+    caseAnalysis: '원인 분석',
+    caseDecision: '접근 방향',
+    caseImplementation: '실행',
+    caseValidation: '검증',
+    caseResult: '결과',
+    // 프로젝트 상세와 링크
+    projectRole: 'ROLE',
+    projectTech: 'TECH',
+    githubLink: 'GitHub',
+    demoLink: '데모',
+    storeLink: '스토어',
+    // 프로젝트 필터와 목록에 함께 표시되는 이름
+    categoryAll: '전체',
+    categoryMobileApp: '앱',
+    categoryWeb: '웹',
+    categoryAutomation: '자동화',
+    categoryExperiment: '기타',
+    // 이미지 자리와 화면 읽기용 덧말
+    profileImage: 'PROFILE\nIMAGE',
+    projectImage: 'PROJECT\nIMAGE',
+    placeholderSuffix: 'placeholder',
+    // 내용이 없을 때
+    noSections: '표시할 섹션이 없습니다.',
+    noCapabilities: '아직 등록된 역량이 없습니다.',
+    noProjects: '아직 등록된 프로젝트가 없습니다.',
+    noCategoryProjects: '이 카테고리에 등록된 프로젝트가 없습니다.',
+  );
+
   static const data = PortfolioData(
+    labels: labels,
     siteTitle: siteTitle,
     name: name,
     role: role,

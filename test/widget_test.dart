@@ -18,6 +18,7 @@ Widget projectPage(ScrollController controller, List<ProjectItem> projects) {
       controller: controller,
       child: PortfolioProjectArchiveSection(
         controller: controller,
+        labels: fixtureLabels,
         projects: projects,
       ),
     ),
@@ -153,11 +154,11 @@ void main() {
     addTearDown(controller.dispose);
     final projects = [fixtureProjects[0]];
     await pumpTestHome(tester, projectPage(controller, projects));
-    await tester.tap(find.text(ProjectCategory.web.label));
+    await tester.tap(find.text(fixtureLabels.categoryWeb));
     await tester.pumpAndSettle();
     expect(find.text('이 카테고리에 등록된 프로젝트가 없습니다.'), findsOneWidget);
     expect(tester.takeException(), isNull);
-    await tester.tap(find.text(ProjectCategory.all.label));
+    await tester.tap(find.text(fixtureLabels.categoryAll));
     await tester.pumpAndSettle();
     expect(find.text(projects[0].title), findsWidgets);
     expect(tester.takeException(), isNull);
@@ -171,6 +172,7 @@ void main() {
       Scaffold(
         body: PortfolioCapabilitiesSection(
           controller: controller,
+          emptyMessage: fixtureLabels.noCapabilities,
           capabilities: const [],
         ),
       ),

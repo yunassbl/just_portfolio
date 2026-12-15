@@ -95,12 +95,12 @@ class PortfolioIntroSection extends StatelessWidget {
                     if (onWorkPressed != null)
                       FilledButton(
                         onPressed: onWorkPressed,
-                        child: const KoreanText('프로젝트 보기'),
+                        child: KoreanText(content.labels.viewProjects),
                       ),
                     if (onContactPressed != null)
                       OutlinedButton(
                         onPressed: onContactPressed,
-                        child: const KoreanText('연락하기'),
+                        child: KoreanText(content.labels.contact),
                       ),
                   ],
                 ),

@@ -201,18 +201,22 @@ class _MainScrollContent extends StatelessWidget {
     ),
     PortfolioSection.about => PortfolioAboutSection(
       controller: controller,
+      labels: content.labels,
       paragraphs: content.aboutParagraphs,
     ),
     PortfolioSection.capabilities => PortfolioCapabilitiesSection(
       controller: controller,
+      emptyMessage: content.labels.noCapabilities,
       capabilities: content.capabilities,
     ),
     PortfolioSection.caseStudies => PortfolioCaseStudiesSection(
       controller: controller,
+      labels: content.labels,
       caseStudies: content.caseStudies,
     ),
     PortfolioSection.projects => PortfolioProjectArchiveSection(
       controller: controller,
+      labels: content.labels,
       projects: content.projects,
     ),
     PortfolioSection.stack => PortfolioTechStackSection(
@@ -238,7 +242,7 @@ class _MainScrollContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (sections.isEmpty) {
-      return const Center(child: KoreanText('표시할 섹션이 없습니다.'));
+      return Center(child: KoreanText(content.labels.noSections));
     }
     return SingleChildScrollView(
       controller: controller,

@@ -9,10 +9,12 @@ class PortfolioProjectArchiveSection extends StatefulWidget {
   const PortfolioProjectArchiveSection({
     super.key,
     required this.controller,
+    required this.labels,
     required this.projects,
   });
 
   final ScrollController controller;
+  final PortfolioLabels labels;
   final List<ProjectItem> projects;
 
   @override
@@ -40,6 +42,7 @@ class _PortfolioProjectArchiveSectionState
 
   @override
   Widget build(BuildContext context) {
+    final labels = widget.labels;
     final projects = _filteredProjects;
     final selected = projects.isEmpty
         ? null
@@ -54,14 +57,18 @@ class _PortfolioProjectArchiveSectionState
         ScrollReveal(
           controller: widget.controller,
           delay: const Duration(milliseconds: 120),
-          child: _FilterBar(selected: _category, onChanged: _selectCategory),
+          child: _FilterBar(
+            labels: labels,
+            selected: _category,
+            onChanged: _selectCategory,
+          ),
         ),
         const SizedBox(height: 28),
         if (selected == null)
           KoreanText(
             widget.projects.isEmpty
-                ? '아직 등록된 프로젝트가 없습니다.'
-                : '이 카테고리에 등록된 프로젝트가 없습니다.',
+                ? labels.noProjects
+                : labels.noCategoryProjects,
             style: Theme.of(context).textTheme.bodyLarge,
           )
         else
@@ -79,6 +86,7 @@ class _PortfolioProjectArchiveSectionState
                         _MobileProjectTile(
                           key: ValueKey(project.id),
                           project: project,
+                          labels: labels,
                         ),
                     ],
                   );
@@ -98,6 +106,7 @@ class _PortfolioProjectArchiveSectionState
                                   '0',
                                 ),
                                 project: entry.$2,
+                                summary: _projectSummary(entry.$2, labels),
                                 selected: entry.$2.id == selected.id,
                                 onTap: () =>
                                     setState(() => _selectedId = entry.$2.id),
@@ -115,7 +124,10 @@ class _PortfolioProjectArchiveSectionState
                         switchOutCurve: Curves.easeOutCubic,
                         child: ThinPanel(
                           key: ValueKey(selected.id),
-                          child: _ProjectDetails(project: selected),
+                          child: _ProjectDetails(
+                            project: selected,
+                            labels: labels,
+                          ),
                         ),
                       ),
                     ),
@@ -130,8 +142,13 @@ class _PortfolioProjectArchiveSectionState
 }
 
 class _FilterBar extends StatelessWidget {
-  const _FilterBar({required this.selected, required this.onChanged});
+  const _FilterBar({
+    required this.labels,
+    required this.selected,
+    required this.onChanged,
+  });
 
+  final PortfolioLabels labels;
   final ProjectCategory selected;
   final ValueChanged<ProjectCategory> onChanged;
 
@@ -149,7 +166,7 @@ class _FilterBar extends StatelessWidget {
                 onTap: () => onChanged(category),
                 borderRadius: BorderRadius.circular(999),
                 child: TextPill(
-                  label: category.label,
+                  label: labels.categoryName(category),
                   selected: selected == category,
                 ),
               ),
@@ -160,8 +177,8 @@ class _FilterBar extends StatelessWidget {
   }
 }
 
-String _projectSummary(ProjectItem project) => [
-  project.category.label,
+String _projectSummary(ProjectItem project, PortfolioLabels labels) => [
+  labels.categoryName(project.category),
   project.year,
   project.status,
 ].where((value) => value.trim().isNotEmpty).join(' / ');
@@ -169,12 +186,14 @@ String _projectSummary(ProjectItem project) => [
 class _ProjectListRow extends StatelessWidget {
   const _ProjectListRow({
     required this.project,
+    required this.summary,
     required this.number,
     required this.selected,
     required this.onTap,
   });
 
   final ProjectItem project;
+  final String summary;
   final String number;
   final bool selected;
   final VoidCallback onTap;
@@ -218,7 +237,7 @@ class _ProjectListRow extends StatelessWidget {
                     ),
                     const SizedBox(height: 4),
                     KoreanText(
-                      _projectSummary(project),
+                      summary,
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
                   ],
@@ -233,9 +252,14 @@ class _ProjectListRow extends StatelessWidget {
 }
 
 class _ProjectDetails extends StatelessWidget {
-  const _ProjectDetails({required this.project, this.compact = false});
+  const _ProjectDetails({
+    required this.project,
+    required this.labels,
+    this.compact = false,
+  });
 
   final ProjectItem project;
+  final PortfolioLabels labels;
   final bool compact;
 
   @override
@@ -249,7 +273,11 @@ class _ProjectDetails extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ImagePlaceholder(label: 'PROJECT\nIMAGE', height: compact ? 150 : 220),
+        ImagePlaceholder(
+          label: labels.projectImage,
+          semanticsSuffix: labels.placeholderSuffix,
+          height: compact ? 150 : 220,
+        ),
         // The mobile header already contains the title.
         if (!compact) ...[
           const SizedBox(height: 22),
@@ -268,22 +296,27 @@ class _ProjectDetails extends StatelessWidget {
         ],
         SizedBox(height: gap),
         if (project.role.trim().isNotEmpty)
-          MetaBlock(label: 'ROLE', value: project.role),
-        if (tech.isNotEmpty) MetaBlock(label: 'TECH', value: tech),
+          MetaBlock(label: labels.projectRole, value: project.role),
+        if (tech.isNotEmpty) MetaBlock(label: labels.projectTech, value: tech),
         if (!compact) const SizedBox(height: 8),
         for (final item in project.highlights)
           if (item.trim().isNotEmpty) BulletLine(text: item),
         if (!compact) const SizedBox(height: 14),
-        _ProjectLinks(project: project),
+        _ProjectLinks(project: project, labels: labels),
       ],
     );
   }
 }
 
 class _MobileProjectTile extends StatelessWidget {
-  const _MobileProjectTile({super.key, required this.project});
+  const _MobileProjectTile({
+    super.key,
+    required this.project,
+    required this.labels,
+  });
 
   final ProjectItem project;
+  final PortfolioLabels labels;
 
   @override
   Widget build(BuildContext context) {
@@ -310,10 +343,14 @@ class _MobileProjectTile extends StatelessWidget {
             ),
             childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 18),
             title: KoreanText(project.title),
-            subtitle: KoreanText(_projectSummary(project)),
+            subtitle: KoreanText(_projectSummary(project, labels)),
             children: [
               RepaintBoundary(
-                child: _ProjectDetails(project: project, compact: true),
+                child: _ProjectDetails(
+                  project: project,
+                  labels: labels,
+                  compact: true,
+                ),
               ),
             ],
           ),
@@ -324,9 +361,10 @@ class _MobileProjectTile extends StatelessWidget {
 }
 
 class _ProjectLinks extends StatelessWidget {
-  const _ProjectLinks({required this.project});
+  const _ProjectLinks({required this.project, required this.labels});
 
   final ProjectItem project;
+  final PortfolioLabels labels;
 
   @override
   Widget build(BuildContext context) {
@@ -335,11 +373,11 @@ class _ProjectLinks extends StatelessWidget {
       runSpacing: 10,
       children: [
         if (portfolioLinkUri(project.githubUrl) != null)
-          _LinkText(label: 'GitHub', value: project.githubUrl),
+          _LinkText(label: labels.githubLink, value: project.githubUrl),
         if (portfolioLinkUri(project.demoUrl) != null)
-          _LinkText(label: '데모', value: project.demoUrl),
+          _LinkText(label: labels.demoLink, value: project.demoUrl),
         if (portfolioLinkUri(project.storeUrl) != null)
-          _LinkText(label: '스토어', value: project.storeUrl),
+          _LinkText(label: labels.storeLink, value: project.storeUrl),
       ],
     );
   }
