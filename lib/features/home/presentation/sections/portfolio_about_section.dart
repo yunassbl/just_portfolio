@@ -8,13 +8,11 @@ class PortfolioAboutSection extends StatelessWidget {
   const PortfolioAboutSection({
     super.key,
     required this.controller,
-    required this.labels,
-    required this.paragraphs,
+    required this.content,
   });
 
   final ScrollController controller;
-  final PortfolioLabels labels;
-  final List<String> paragraphs;
+  final PortfolioData content;
 
   @override
   Widget build(BuildContext context) {
@@ -26,17 +24,10 @@ class PortfolioAboutSection extends StatelessWidget {
           delay: const Duration(milliseconds: 120),
           child: LayoutBuilder(
             builder: (context, constraints) {
-              final wide = constraints.maxWidth >= 760;
-              final profile = ImagePlaceholder(
-                label: labels.profileImage,
-                semanticsSuffix: labels.placeholderSuffix,
-                width: 180,
-                height: 220,
-              );
               final body = Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  for (final paragraph in paragraphs) ...[
+                  for (final paragraph in content.aboutParagraphs) ...[
                     KoreanText(
                       paragraph,
                       style: Theme.of(context).textTheme.bodyLarge,
@@ -46,7 +37,18 @@ class PortfolioAboutSection extends StatelessWidget {
                 ],
               );
 
-              if (!wide) {
+              final path = content.profileImage.trim();
+              if (path.isEmpty) return body;
+
+              final profile = PortfolioImage(
+                asset: path,
+                semanticLabel: content.name,
+                fallbackLabel: content.labels.profileImage,
+                semanticsSuffix: content.labels.placeholderSuffix,
+                width: 180,
+                height: 220,
+              );
+              if (constraints.maxWidth < 760) {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [profile, const SizedBox(height: 28), body],

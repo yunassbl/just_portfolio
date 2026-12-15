@@ -269,32 +269,41 @@ class _ProjectDetails extends StatelessWidget {
         .where((item) => item.trim().isNotEmpty)
         .join(' / ');
     final gap = compact ? 14.0 : 20.0;
+    final image = project.image.trim();
+    final hasHeader = !compact || image.isNotEmpty;
+    final hasSubtitle = project.subtitle.trim().isNotEmpty;
+    final hasDescription = project.description.trim().isNotEmpty;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        ImagePlaceholder(
-          label: labels.projectImage,
-          semanticsSuffix: labels.placeholderSuffix,
-          height: compact ? 150 : 220,
-        ),
+        if (image.isNotEmpty)
+          PortfolioImage(
+            asset: image,
+            semanticLabel: project.title,
+            fallbackLabel: labels.projectImage,
+            semanticsSuffix: labels.placeholderSuffix,
+            height: compact ? 150 : 220,
+            // Keep the upper-left of project screenshots in view when cropped.
+            alignment: const Alignment(-0.6, -0.7),
+          ),
         // The mobile header already contains the title.
         if (!compact) ...[
-          const SizedBox(height: 22),
+          if (image.isNotEmpty) const SizedBox(height: 22),
           KoreanText(project.title, style: theme.headlineMedium),
         ],
-        if (project.subtitle.trim().isNotEmpty) ...[
-          SizedBox(height: compact ? 16 : 8),
+        if (hasSubtitle) ...[
+          if (hasHeader) SizedBox(height: compact ? 16 : 8),
           KoreanText(project.subtitle, style: theme.bodyMedium),
         ],
-        if (project.description.trim().isNotEmpty) ...[
-          SizedBox(height: gap),
+        if (hasDescription) ...[
+          if (hasHeader || hasSubtitle) SizedBox(height: gap),
           KoreanText(
             project.description,
             style: compact ? theme.bodyMedium : theme.bodyLarge,
           ),
         ],
-        SizedBox(height: gap),
+        if (hasHeader || hasSubtitle || hasDescription) SizedBox(height: gap),
         if (project.role.trim().isNotEmpty)
           MetaBlock(label: labels.projectRole, value: project.role),
         if (tech.isNotEmpty) MetaBlock(label: labels.projectTech, value: tech),

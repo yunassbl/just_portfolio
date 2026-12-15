@@ -50,7 +50,11 @@ void main() {
       if (width == 390) {
         await _tap(tester, project.title);
       }
-      var previous = tester.getRect(find.byType(ImagePlaceholder));
+      expect(find.byType(PortfolioImage), findsNothing);
+      expect(find.byType(ImagePlaceholder), findsNothing);
+      var previous = tester.getRect(
+        width == 390 ? summary : find.text(project.title).last,
+      );
       for (final label in [
         project.subtitle,
         project.description,

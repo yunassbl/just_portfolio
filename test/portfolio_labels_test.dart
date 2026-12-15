@@ -43,6 +43,7 @@ const _labels = PortfolioLabels(
 const _project = ProjectItem(
   id: 'links',
   title: 'Sample package',
+  image: 'missing-project.jpg',
   subtitle: '',
   category: ProjectCategory.mobileApp,
   year: '2026',
@@ -73,6 +74,7 @@ void main() {
     ) async {
       final content = fixtureData(
         labels: _labels,
+        profileImage: 'missing-profile.jpg',
         projects: [_project, fixtureProjects.last],
       );
       await pumpTestApp(

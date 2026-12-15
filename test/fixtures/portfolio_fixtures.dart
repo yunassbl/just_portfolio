@@ -91,6 +91,7 @@ const fixtureContacts = [
 
 PortfolioData fixtureData({
   PortfolioLabels labels = fixtureLabels,
+  String profileImage = '',
   List<SectionIndexItem> sections = fixtureSections,
   List<ProjectItem> projects = fixtureProjects,
   List<Capability> capabilities = fixtureCapabilities,
@@ -99,6 +100,7 @@ PortfolioData fixtureData({
   labels: labels,
   siteTitle: '고정 테스트 사이트',
   name: '테스트 이름',
+  profileImage: profileImage,
   role: '테스트 직무',
   tagline: '고정 데이터로 화면을 검증합니다.',
   heroDescription: '수정 가능한 예시 콘텐츠와 별개인 테스트 설명입니다.',

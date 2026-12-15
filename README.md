@@ -35,24 +35,24 @@
 
 기본으로 섹션 7개가 아래 순서로 들어 있어요. 메뉴 이름은 `섹션 1`~`섹션 7`이고, 원하는 이름으로 바꿀 수 있어요.
 
-| 순서 | 섹션 ID        | 보여주는 내용                                    | 고칠 값                                                      |
-| ---- | -------------- | ------------------------------------------------ | ------------------------------------------------------------ |
-| 1    | `intro`        | 이름, 직무, 한 줄 소개, 이동 버튼, 메타 정보     | `name`, `role`, `tagline`, `heroDescription`, `introMeta`    |
-| 2    | `about`        | 프로필 이미지 자리와 자기소개 문단               | `aboutParagraphs`                                            |
-| 3    | `capabilities` | 역량 목록. 마우스를 올리거나 누르면 상세 카드    | `capabilities`                                               |
-| 4    | `caseStudies`  | 문제부터 결과까지 단계별로 적는 대표 사례 카드   | `caseStudies`                                                |
-| 5    | `projects`     | 카테고리 필터, 프로젝트 목록과 상세              | `projects`                                                   |
-| 6    | `stack`        | 분야별 기술·도구                                 | `techStackGroups`                                            |
-| 7    | `contact`      | 마지막 인사, 연락처, 크레딧                      | `contactMessage`, `contacts`, `creditLine1`, `creditLine2`   |
+| 순서 | 섹션 ID        | 보여주는 내용                                  | 고칠 값                                                    |
+| ---- | -------------- | ---------------------------------------------- | ---------------------------------------------------------- |
+| 1    | `intro`        | 이름, 직무, 한 줄 소개, 이동 버튼, 메타 정보   | `name`, `role`, `tagline`, `heroDescription`, `introMeta`  |
+| 2    | `about`        | 프로필 사진과 자기소개 문단                    | `profileImage`, `aboutParagraphs`                          |
+| 3    | `capabilities` | 역량 목록. 마우스를 올리거나 누르면 상세 카드  | `capabilities`                                             |
+| 4    | `caseStudies`  | 문제부터 결과까지 단계별로 적는 대표 사례 카드 | `caseStudies`                                              |
+| 5    | `projects`     | 카테고리 필터, 프로젝트 목록과 상세(사진 포함) | `projects`                                                 |
+| 6    | `stack`        | 분야별 기술·도구                               | `techStackGroups`                                          |
+| 7    | `contact`      | 마지막 인사, 연락처, 크레딧                    | `contactMessage`, `contacts`, `creditLine1`, `creditLine2` |
 
 <table>
   <tr>
-    <td><img alt="프로필 이미지 자리와 자기소개 문단 세 줄이 있는 소개 섹션" src="docs/images/section-about.png" width="380" /><br /><b>2. 소개</b> <code>about</code></td>
+    <td><img alt="예시 프로필 그림과 자기소개 문단 세 줄이 있는 소개 섹션" src="docs/images/section-about.png" width="380" /><br /><b>2. 소개</b> <code>about</code></td>
     <td><img alt="왼쪽 역량 목록과 오른쪽 선택한 역량의 상세 카드가 있는 역량 섹션" src="docs/images/section-capabilities.png" width="380" /><br /><b>3. 역량</b> <code>capabilities</code></td>
   </tr>
   <tr>
     <td><img alt="상태·플랫폼·역할과 문제부터 결과까지 적는 대표 사례 카드" src="docs/images/section-case-studies.png" width="380" /><br /><b>4. 대표 사례</b> <code>caseStudies</code></td>
-    <td><img alt="카테고리 필터, 프로젝트 목록, 선택한 프로젝트 상세 패널이 있는 프로젝트 섹션" src="docs/images/section-projects.png" width="380" /><br /><b>5. 프로젝트</b> <code>projects</code></td>
+    <td><img alt="카테고리 필터, 프로젝트 목록, 예시 그림이 들어간 선택한 프로젝트 상세 패널이 있는 프로젝트 섹션" src="docs/images/section-projects.png" width="380" /><br /><b>5. 프로젝트</b> <code>projects</code></td>
   </tr>
   <tr>
     <td><img alt="분야 이름과 기술 목록이 줄마다 있는 기술·도구 섹션" src="docs/images/section-stack.png" width="380" /><br /><b>6. 기술·도구</b> <code>stack</code></td>
@@ -117,16 +117,17 @@ static const resumeUrl = '';
 
 ### 나머지 내용
 
-| 화면 영역              | 고칠 값                                                                  |
-| ---------------------- | ------------------------------------------------------------------------ |
-| 첫 화면 문구           | `tagline`, `heroDescription`, `introMeta`                                |
-| 자기소개               | `aboutParagraphs`                                                        |
-| 역량                   | `capabilities`                                                           |
-| 대표 사례              | `caseStudies`                                                            |
-| 프로젝트               | `projects`                                                               |
-| 기술·도구              | `techStackGroups`                                                        |
-| 마지막 인사와 크레딧   | `contactMessage`, `contactMessageAccent`, `creditLine1`, `creditLine2`   |
-| 버튼과 항목 이름       | `labels`                                                                 |
+| 화면 영역            | 고칠 값                                                                |
+| -------------------- | ---------------------------------------------------------------------- |
+| 첫 화면 문구         | `tagline`, `heroDescription`, `introMeta`                              |
+| 자기소개             | `aboutParagraphs`                                                      |
+| 프로필 사진          | `profileImage` ([내 사진 넣기](#내-사진-넣기))                         |
+| 역량                 | `capabilities`                                                         |
+| 대표 사례            | `caseStudies`                                                          |
+| 프로젝트             | `projects` (사진은 각 프로젝트의 `image`)                              |
+| 기술·도구            | `techStackGroups`                                                      |
+| 마지막 인사와 크레딧 | `contactMessage`, `contactMessageAccent`, `creditLine1`, `creditLine2` |
+| 버튼과 항목 이름     | `labels`                                                               |
 
 ### 프로젝트
 
@@ -143,7 +144,37 @@ static const resumeUrl = '';
   필터와 목록에 보이는 이름은 [`labels`](#버튼과-항목-이름)에서 바꿔요. `ProjectCategory.web` 같은 값은 필터와 연결돼 있어서 그대로 둬요.
 
 - `githubUrl`, `demoUrl`, `storeUrl` 중 빈 문자열 `''`로 둔 링크는 표시하지 않아요.
+- `image`는 프로젝트 사진 경로예요. 아래 [내 사진 넣기](#내-사진-넣기)를 봐요.
 - 프로젝트가 하나도 없거나 고른 카테고리가 비어 있어도 안내 문구가 나와요.
+
+### 내 사진 넣기
+
+처음에는 주황색 **예시 이미지** 표시가 붙은 그림이 프로필과 프로젝트에 들어 있어요. 내 사진으로 바꾸는 방법이에요.
+
+1. 저장소에서 `assets/images` 폴더로 들어가 **Add file → Upload files**로 사진을 올려요.
+2. `portfolio_content.dart`에서 경로를 내 파일 이름으로 바꿔요. 프로필은 파일 위쪽의 `profileImage`, 프로젝트는 각 `ProjectItem`의 `image`예요.
+
+   ```dart
+   static const profileImage = 'assets/images/me.jpg';
+   ```
+
+   ```dart
+   ProjectItem(
+     id: 'project-1',
+     title: '프로젝트 1',
+     image: 'assets/images/my-app.jpg',
+   ```
+
+3. **Commit changes**를 누르면 Actions가 다시 배포해요.
+
+- 경로는 `assets/images/파일이름`으로 적고, 대소문자까지 올린 파일 이름과 똑같이 써요. 파일 이름은 영어 소문자, 숫자, `-`로 짓는 게 안전해요.
+- 사진을 안 쓸 곳은 `''`로 비워요. 사진 칸과 그 여백이 통째로 사라져요.
+- 프로필은 360×440(세로로 긴 9:11), 프로젝트는 1440×600(가로로 긴 12:5) 비율이면 거의 안 잘려요. 비율이 다르면 칸에 맞게 잘려요. 프로젝트 사진은 왼쪽 위를 더 남기고 잘라요. 휴대폰에서는 프로젝트 칸이 더 좁아서 오른쪽이 조금 더 잘려요.
+- 처음 열 때 받는 양이 늘지 않게 한 장에 200KB 이하 JPEG을 추천해요. 예시 그림은 10~50KB예요.
+- 경로를 잘못 적었거나 파일이 없으면 그 칸에 `PROFILE IMAGE`·`PROJECT IMAGE` 자리 표시가 나와요. 이 글자는 [`labels`](#버튼과-항목-이름)의 `profileImage`·`projectImage`예요. 이름은 같지만 사진 경로가 아니라 자리 표시 글자예요.
+- 예시 그림을 다 바꿨으면 `sample-`로 시작하는 파일은 지워도 돼요. `.gitkeep`은 꼭 남겨요. 폴더가 통째로 사라지면 Actions의 Analyze 단계가 실패해요.
+- `https://`로 시작하는 외부 이미지 주소는 쓸 수 없어요. 저장소에 올린 파일만 써요.
+- 화면 읽기 프로그램은 프로필 사진을 `name`으로, 프로젝트 사진을 프로젝트 제목으로 읽어요.
 
 ### 섹션 이름과 순서
 
@@ -184,8 +215,8 @@ static const labels = PortfolioLabels(
 | 프로젝트 상세 (ROLE·TECH)     | `projectRole`, `projectTech`                                                                        |
 | 프로젝트 링크 (GitHub 등)     | `githubLink`, `demoLink`, `storeLink`                                                               |
 | 카테고리 필터와 목록          | `categoryAll`, `categoryMobileApp`, `categoryWeb`, `categoryAutomation`, `categoryExperiment`       |
-| 이미지 자리 표시              | `profileImage`, `projectImage`                                                                      |
-| 화면 읽기 프로그램용 덧말     | `placeholderSuffix` (이미지 자리 표시 뒤에 붙여 읽어요)                                             |
+| 사진을 못 불러올 때 자리 표시 | `profileImage`, `projectImage`                                                                      |
+| 화면 읽기 프로그램용 덧말     | `placeholderSuffix` (자리 표시 뒤에 붙여 읽어요)                                                    |
 | 내용이 없을 때                | `noSections`, `noCapabilities`, `noProjects`, `noCategoryProjects`                                  |
 
 - 따옴표 안 글자만 바꾸고 `viewProjects:` 같은 왼쪽 이름은 그대로 둬요.
@@ -318,12 +349,13 @@ assets/fonts/Pretendard-LICENSE.txt
 ```
 
 폰트와 같이 받은 라이선스 전문을 `Pretendard-LICENSE.txt`로 보존하고, 기존 `pubspec.yaml`의 `flutter:` 항목에 합쳐서 등록해요.
-루트의 MIT `LICENSE`를 폰트 라이선스로 덮어쓰거나 `flutter:` 항목을 하나 더 만들지 않아요.
+루트의 MIT `LICENSE`를 폰트 라이선스로 덮어쓰거나 `flutter:` 항목을 하나 더 만들지 않아요. `assets:`도 이미 있는 목록에 한 줄 추가해요. 하나 더 만들면 `Duplicate mapping key` 오류로 빌드가 멈춰요.
 
 ```yaml
 flutter:
   uses-material-design: true
   assets:
+    - assets/images/
     - assets/fonts/Pretendard-LICENSE.txt
   fonts:
     - family: Pretendard
@@ -365,6 +397,7 @@ lib/
       pages/                     전체 페이지 (메뉴와 스크롤)
       sections/                  섹션 7개 화면
       widgets/                   메뉴, 스크롤 등장 효과 같은 공용 부품
+assets/images/                   프로필·프로젝트 사진 (예시 그림 포함)
 test/                            자동 테스트
 web/                             웹 제목, 설명, 아이콘, 첫 로딩 화면
 .github/                         자동 검사·배포 설정
@@ -378,6 +411,7 @@ docs/images/                     이 문서의 스크린샷
 실패한 실행을 눌러서 빨간 단계의 로그를 봐요. 실패하면 배포를 안 하니까 이전 사이트는 그대로 있어요.
 
 - **Analyze 단계 실패**: 따옴표나 쉼표가 빠졌을 가능성이 커요. 마지막으로 고친 줄부터 확인해요.
+  - 로그에 `asset_directory_does_not_exist`가 보이면 `assets/images` 폴더가 지워진 거예요. **Add file → Create new file**에서 파일 이름을 `assets/images/.gitkeep`으로 적고 빈 파일로 커밋해요.
 - **Test 단계 실패**: 섹션이나 프로젝트 `id`가 겹치지 않는지 확인해요.
   - 로그에 `화면 문구는 portfolio_content.dart에서 전달하세요`가 보이면 화면 코드(`lib/features/home`)에 글자를 직접 넣은 거예요. 아래 [테스트는 이렇게 나뉘어 있어요](#테스트는-이렇게-나뉘어-있어요)를 봐요.
   - 로그에 `Shell subprocess crashed`가 보이면 내 수정 때문이 아니라 GitHub 실행 환경에서 테스트 프로그램이 갑자기 꺼진 걸 수 있어요. 실행 페이지 오른쪽 위 **Re-run jobs** → **Re-run failed jobs**로 다시 돌려 봐요. 다시 해도 같으면 이슈로 알려 주세요.
@@ -396,7 +430,7 @@ docs/images/                     이 문서의 스크린샷
 
 ### 프로필이나 프로젝트 사진을 넣고 싶어요.
 
-지금은 이미지 자리 표시 박스만 있어요. 실제 이미지를 넣으려면 화면 코드를 고쳐야 해요.
+`assets/images`에 사진을 올리고 콘텐츠 파일에 경로를 적으면 돼요. 화면 코드는 안 고쳐도 돼요. 자세한 건 [내 사진 넣기](#내-사진-넣기)를 봐요.
 
 ### 이력서 링크를 걸고 싶어요.
 
@@ -434,4 +468,5 @@ PR을 보내기 전에 `flutter analyze`와 `flutter test`를 실행해요.
 
 이 프로젝트의 코드는 [MIT 라이선스](LICENSE)를 따라요. 저작권 표기는 © 2026 yunassbl이에요.
 개인·상업적 사용, 수정, 재배포가 가능하고, 원본 저작권과 라이선스 고지는 유지해야 해요.
+기본 예시 그림(`assets/images/sample-*.jpg`)은 이 템플릿을 위해 새로 그린 것이라 코드와 같은 MIT 라이선스를 따라요.
 외부 패키지와 나중에 추가하는 폰트·이미지는 각각의 라이선스를 확인해요.

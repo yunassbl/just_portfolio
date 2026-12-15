@@ -14,6 +14,9 @@ class PortfolioContent {
   static const resumeUrl = '';
   static const siteTitle = 'Portfolio Template';
 
+  // assets/images/에 올린 파일의 경로를 적으세요. 빈 문자열이면 사진 칸을 숨깁니다.
+  static const profileImage = 'assets/images/sample-profile.jpg';
+
   static const tagline = '나를 소개하는 한 문장을 입력하세요.';
   static const heroDescription =
       '관심 있는 분야와 하고 있는 일을 간단히 소개하세요.\n'
@@ -100,10 +103,12 @@ class PortfolioContent {
     ),
   ];
 
+  // 프로젝트 사진도 image에 경로를 적거나, 사진이 없으면 ''로 비워 두세요.
   static const List<ProjectItem> projects = [
     ProjectItem(
       id: 'project-1',
       title: '프로젝트 1',
+      image: 'assets/images/sample-project-app.jpg',
       subtitle: '앱 프로젝트 소개',
       category: ProjectCategory.mobileApp,
       year: 'YYYY',
@@ -119,6 +124,7 @@ class PortfolioContent {
     ProjectItem(
       id: 'project-2',
       title: '프로젝트 2',
+      image: 'assets/images/sample-project-web.jpg',
       subtitle: '웹 프로젝트 소개',
       category: ProjectCategory.web,
       year: 'YYYY',
@@ -134,6 +140,7 @@ class PortfolioContent {
     ProjectItem(
       id: 'project-3',
       title: '프로젝트 3',
+      image: 'assets/images/sample-project-automation.jpg',
       subtitle: '자동화 프로젝트 소개',
       category: ProjectCategory.automation,
       year: 'YYYY',
@@ -149,6 +156,7 @@ class PortfolioContent {
     ProjectItem(
       id: 'project-4',
       title: '프로젝트 4',
+      image: 'assets/images/sample-project-other.jpg',
       subtitle: '그 밖의 작업 소개',
       category: ProjectCategory.experiment,
       year: 'YYYY',
@@ -207,7 +215,7 @@ class PortfolioContent {
     categoryWeb: '웹',
     categoryAutomation: '자동화',
     categoryExperiment: '기타',
-    // 이미지 자리와 화면 읽기용 덧말
+    // 이미지를 불러오지 못했을 때 표시할 문구와 화면 읽기용 덧말
     profileImage: 'PROFILE\nIMAGE',
     projectImage: 'PROJECT\nIMAGE',
     placeholderSuffix: 'placeholder',
@@ -222,6 +230,7 @@ class PortfolioContent {
     labels: labels,
     siteTitle: siteTitle,
     name: name,
+    profileImage: profileImage,
     role: role,
     tagline: tagline,
     heroDescription: heroDescription,

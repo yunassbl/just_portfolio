@@ -144,6 +144,7 @@ class ProjectItem {
   const ProjectItem({
     required this.id,
     required this.title,
+    this.image = '',
     required this.subtitle,
     required this.category,
     required this.year,
@@ -159,6 +160,7 @@ class ProjectItem {
 
   final String id;
   final String title;
+  final String image;
   final String subtitle;
   final ProjectCategory category;
   final String year;
@@ -191,6 +193,7 @@ class PortfolioData {
     this.labels = const PortfolioLabels(),
     this.siteTitle = '',
     this.name = '',
+    this.profileImage = '',
     this.role = '',
     this.tagline = '',
     this.heroDescription = '',
@@ -211,6 +214,7 @@ class PortfolioData {
   final PortfolioLabels labels;
   final String siteTitle;
   final String name;
+  final String profileImage;
   final String role;
   final String tagline;
   final String heroDescription;

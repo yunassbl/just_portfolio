@@ -201,8 +201,7 @@ class _MainScrollContent extends StatelessWidget {
     ),
     PortfolioSection.about => PortfolioAboutSection(
       controller: controller,
-      labels: content.labels,
-      paragraphs: content.aboutParagraphs,
+      content: content,
     ),
     PortfolioSection.capabilities => PortfolioCapabilitiesSection(
       controller: controller,

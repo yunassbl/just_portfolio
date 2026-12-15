@@ -133,34 +133,72 @@ class TextPill extends StatelessWidget {
   }
 }
 
+class PortfolioImage extends StatelessWidget {
+  const PortfolioImage({
+    super.key,
+    required this.asset,
+    required this.semanticLabel,
+    required this.fallbackLabel,
+    required this.semanticsSuffix,
+    required this.height,
+    this.width = double.infinity,
+    this.alignment = Alignment.center,
+  });
+
+  final String asset;
+  final String semanticLabel;
+  final String fallbackLabel;
+  final String semanticsSuffix;
+  final double width;
+  final double height;
+  final Alignment alignment;
+
+  @override
+  Widget build(BuildContext context) {
+    final radius = BorderRadius.circular(8);
+    return Container(
+      width: width,
+      height: height,
+      clipBehavior: Clip.antiAlias,
+      decoration: BoxDecoration(
+        color: AppTheme.surfaceAlt,
+        borderRadius: radius,
+      ),
+      foregroundDecoration: BoxDecoration(
+        border: Border.all(color: AppTheme.border),
+        borderRadius: radius,
+      ),
+      child: Image.asset(
+        asset,
+        fit: BoxFit.cover,
+        alignment: alignment,
+        semanticLabel: semanticLabel,
+        errorBuilder: (context, error, stackTrace) => ImagePlaceholder(
+          label: fallbackLabel,
+          semanticsSuffix: semanticsSuffix,
+        ),
+      ),
+    );
+  }
+}
+
 class ImagePlaceholder extends StatelessWidget {
   const ImagePlaceholder({
     super.key,
     required this.label,
     required this.semanticsSuffix,
-    this.width,
-    this.height = 180,
   });
 
   final String label;
   final String semanticsSuffix;
-  final double? width;
-  final double height;
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
       image: true,
+      excludeSemantics: true,
       label: '$label $semanticsSuffix'.trim(),
-      child: Container(
-        width: width,
-        height: height,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: AppTheme.surfaceAlt,
-          border: Border.all(color: AppTheme.border),
-          borderRadius: BorderRadius.circular(8),
-        ),
+      child: Center(
         child: KoreanText(
           label,
           textAlign: TextAlign.center,
