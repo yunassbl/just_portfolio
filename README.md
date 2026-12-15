@@ -83,7 +83,7 @@ Flutter를 설치하지 않아도 돼요. GitHub 웹에서 전부 할 수 있어
 2. **Actions** 탭 → 왼쪽 목록의 **Portfolio CI and Pages** → **Run workflow** → 브랜치 `main` → **Run workflow**를 눌러요.
 3. 초록 체크가 뜨면 배포 끝이에요. 사이트 주소는 **Settings → Pages** 맨 위나 실행 결과의 `Deploy Pages` 단계에서 볼 수 있어요.
 
-> 저장소를 만들자마자 Actions가 혼자 한 번 돌았을 수도 있어요. Pages를 켜기 전이라 배포 단계가 실패(빨간 X)로 보여도 괜찮아요. Pages를 켠 다음 위 2번처럼 다시 실행하면 돼요.
+> 저장소를 만들면 Actions가 바로 한 번 돌아요. 아직 Pages를 켜기 전이라 배포는 건너뛰고, 초록 체크와 함께 실행 요약에 **GitHub Pages 배포를 건너뛰었어요** 안내가 나와요. 위 1·2번을 하면 배포돼요.
 
 ### 3단계. 내 정보로 바꾸기
 
@@ -178,6 +178,29 @@ static const List<SectionIndexItem> sections = [
 - [`web/manifest.json`](web/manifest.json)에서 앱 이름, 설명, 아이콘, 테마 색을 바꿔요.
 - 기본 아이콘은 Flutter 기본 아이콘이에요. 공개 전에 내 아이콘으로 바꾸는 걸 추천해요.
 
+### 링크 미리보기 (카카오톡·슬랙·링크드인)
+
+사이트 링크를 메신저나 SNS에 붙였을 때 나오는 제목·설명·이미지는 [`web/index.html`](web/index.html)의 Open Graph 태그로 정해요. 기본으로는 들어 있지 않아서, 원하면 직접 넣어요.
+
+1. 미리보기 이미지를 만들어 `web/og-image.png`로 올려요. 크기는 1200×630을 많이 써요.
+2. `web/index.html`에서 `<meta name="theme-color" ...>` 줄 아래에 아래 태그를 붙여 넣고, 주소와 문구를 내 것으로 바꿔요. 주소는 1단계 표의 사이트 주소예요.
+
+```html
+<meta property="og:type" content="website">
+<meta property="og:title" content="홍길동 포트폴리오">
+<meta property="og:description" content="한 줄 소개를 적어요.">
+<meta property="og:url" content="https://내아이디.github.io/my-portfolio/">
+<meta property="og:image" content="https://내아이디.github.io/my-portfolio/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+```
+
+- 주소는 `https://`부터 끝까지 다 적어요. `og-image.png`처럼 짧게 쓰면 미리보기에서 이미지를 못 찾아요.
+- 미리보기는 앱을 실행하지 않고 이 HTML만 읽어요. 그래서 `portfolio_content.dart`에 적은 이름이 아니라 여기 적은 글이 보여요.
+- 배포한 뒤 브라우저에서 `og:image` 주소를 열어 이미지가 뜨는지 확인해요.
+- 카카오톡은 미리보기를 한동안 저장해 둬요. 바꿨는데 예전 미리보기가 보이면 [Kakao Developers 도구](https://developers.kakao.com/docs/tool/common)의 카카오톡 URL 메타정보 관리에서 캐시를 초기화해요. 이미지는 더 오래 저장되니까 이미지를 바꿀 땐 파일 이름도 바꾸는 게 확실해요 (예: `og-image-2.png`).
+
 ### 처음 열 때 나오는 로딩 화면
 
 처음 열면 앱과 한글 글꼴이 준비될 때까지 사이트 배경색 화면 가운데에 주황 선이 움직여요. 한글 글꼴이 늦게 도착해서 글자가 잠깐 네모(☒)로 보이는 걸 가려 주는 화면이에요.
@@ -201,7 +224,8 @@ static const List<SectionIndexItem> sections = [
 - 분석, 테스트, 빌드 중 하나라도 실패하면 새 버전을 배포하지 않아요. 이전에 배포된 사이트가 그대로 남아요.
 - 섹션·프로젝트 ID 중복 같은 잘못된 콘텐츠 설정도 테스트 단계에서 막아요.
 - 배포는 `main` 브랜치에서만 해요.
-- 배포 job에만 Pages 쓰기와 ID 토큰 권한을 줘요. 검증 job의 저장소 권한은 읽기 전용이에요. 개인 액세스 토큰은 필요 없어요.
+- 배포하기 전에 저장소의 Pages 설정을 확인해요. Source가 **GitHub Actions**일 때만 배포하고, 아직 Pages를 안 켰거나 브랜치 방식이면 배포를 건너뛴 채 초록으로 끝내면서 실행 요약에 설정 방법을 남겨요. Pages 설정을 읽지 못하면(권한·서버 오류) 빨간 X로 알려 줘요.
+- 배포 job에만 Pages 쓰기와 ID 토큰 권한을 줘요. 검증 job은 저장소 읽기와 Pages 설정 읽기만 해요. 개인 액세스 토큰은 필요 없어요.
 - 배포 경로는 [`.github/scripts/base_href.sh`](.github/scripts/base_href.sh)가 저장소 이름으로 계산해요. 일반 저장소는 `/저장소이름/`, `아이디.github.io` 저장소는 `/`예요.
 - 이 자동 계산은 기본 `github.io` 주소용이에요. 별도 도메인을 연결할 때는 도메인과 base 경로 설정을 따로 확인해요.
 - 비공개 저장소의 Actions 실행은 계정의 사용량 한도와 정책을 따라요.
@@ -323,11 +347,12 @@ docs/images/                     이 문서의 스크린샷
 - **Analyze 단계 실패**: 따옴표나 쉼표가 빠졌을 가능성이 커요. 마지막으로 고친 줄부터 확인해요.
 - **Test 단계 실패**: 섹션이나 프로젝트 `id`가 겹치지 않는지 확인해요.
   - 로그에 `Shell subprocess crashed`가 보이면 내 수정 때문이 아니라 GitHub 실행 환경에서 테스트 프로그램이 갑자기 꺼진 걸 수 있어요. 실행 페이지 오른쪽 위 **Re-run jobs** → **Re-run failed jobs**로 다시 돌려 봐요. 다시 해도 같으면 이슈로 알려 주세요.
-- **Deploy Pages 단계 실패**: **Settings → Pages → Source**가 **GitHub Actions**인지 확인하고 다시 실행해요.
+- **Check Pages publishing source 단계 실패**: Pages 설정을 읽지 못한 경우예요. 잠시 뒤 **Re-run jobs**로 다시 돌려 보고, 계속되면 이슈로 알려 주세요.
+- **Deploy Pages 단계 실패**: 잠시 뒤 **Re-run jobs**로 다시 돌려 봐요. 계속되면 이슈로 알려 주세요.
 
 ### 사이트가 안 열리거나 안 바뀌었어요.
 
-- Actions 실행이 `Deploy Pages`까지 초록 체크인지 확인해요.
+- Actions 실행에서 `Deploy Pages`가 초록 체크인지 확인해요. 회색(건너뜀)이면 실행 요약의 **GitHub Pages 배포를 건너뛰었어요** 안내대로 Pages를 켜고 다시 실행해요.
 - 주소 끝의 `/저장소이름/`이 맞는지 확인해요.
 - 배포가 끝나고 조금 기다렸다가 새로고침해요.
 
