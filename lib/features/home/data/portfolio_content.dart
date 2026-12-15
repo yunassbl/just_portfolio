@@ -19,6 +19,8 @@ class PortfolioContent {
       '관심 있는 분야와 하고 있는 일을 간단히 소개하세요.\n'
       '아래 내용은 모두 교체해서 사용할 수 있는 예시입니다.';
   static const contactMessage = '함께하고 싶은 일이 있다면 연락해 주세요.';
+  // 연락 문장에서 처음 일치하는 부분만 강조합니다. 강조하지 않으려면 비워 두세요.
+  static const contactMessageAccent = '연락해 주세요';
 
   static const List<MetaItem> introMeta = [
     MetaItem(label: '직무', value: role),
@@ -193,6 +195,7 @@ class PortfolioContent {
     techStackGroups: techStackGroups,
     contacts: contacts,
     contactMessage: contactMessage,
+    contactMessageAccent: contactMessageAccent,
     creditLine1: creditLine1,
     creditLine2: creditLine2,
   );

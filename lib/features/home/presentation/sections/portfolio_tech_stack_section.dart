@@ -22,6 +22,7 @@ class PortfolioTechStackSection extends StatelessWidget {
           controller: controller,
           delay: const Duration(milliseconds: 120),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: groups
                 .map((group) => _StackGroupRow(group: group))
                 .toList(),

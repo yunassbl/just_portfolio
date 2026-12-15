@@ -113,18 +113,19 @@ static const resumeUrl = '';
 - 이름과 직무는 첫 화면과 메뉴에 들어가요. 이메일과 전화번호는 연락처 섹션에 들어가요.
 - 전화번호는 국가번호를 넣어도 돼요. 예시처럼 0으로만 된 번호는 눌러도 전화가 연결되지 않아요.
 - 안 쓰는 연락처는 값을 빈 문자열 `''`로 두면 화면에서 사라져요.
+- 연락처 섹션 위의 인사 문장은 `contactMessage`예요. 그중 주황으로 강조할 부분을 `contactMessageAccent`에 문장 속 글자 그대로 적어요. 처음 나오는 한 곳만 강조되고, 빈 문자열 `''`로 두거나 문장에 없는 글자를 넣으면 전체가 흰색이에요.
 
 ### 나머지 내용
 
-| 화면 영역              | 고칠 값                                          |
-| ---------------------- | ------------------------------------------------ |
-| 첫 화면 문구           | `tagline`, `heroDescription`, `introMeta`        |
-| 자기소개               | `aboutParagraphs`                                |
-| 역량                   | `capabilities`                                   |
-| 대표 사례              | `caseStudies`                                    |
-| 프로젝트               | `projects`                                       |
-| 기술·도구              | `techStackGroups`                                |
-| 마지막 인사와 크레딧   | `contactMessage`, `creditLine1`, `creditLine2`   |
+| 화면 영역              | 고칠 값                                                                  |
+| ---------------------- | ------------------------------------------------------------------------ |
+| 첫 화면 문구           | `tagline`, `heroDescription`, `introMeta`                                |
+| 자기소개               | `aboutParagraphs`                                                        |
+| 역량                   | `capabilities`                                                           |
+| 대표 사례              | `caseStudies`                                                            |
+| 프로젝트               | `projects`                                                               |
+| 기술·도구              | `techStackGroups`                                                        |
+| 마지막 인사와 크레딧   | `contactMessage`, `contactMessageAccent`, `creditLine1`, `creditLine2`   |
 
 ### 프로젝트
 

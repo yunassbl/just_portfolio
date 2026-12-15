@@ -142,6 +142,7 @@ class PortfolioData {
     this.techStackGroups = const [],
     this.contacts = const [],
     this.contactMessage = '',
+    this.contactMessageAccent = '',
     this.creditLine1 = '',
     this.creditLine2 = '',
   });
@@ -160,6 +161,7 @@ class PortfolioData {
   final List<TechStackGroup> techStackGroups;
   final List<ContactItem> contacts;
   final String contactMessage;
+  final String contactMessageAccent;
   final String creditLine1;
   final String creditLine2;
 }

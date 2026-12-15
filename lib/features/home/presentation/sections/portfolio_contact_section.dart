@@ -14,6 +14,24 @@ class PortfolioContactSection extends StatelessWidget {
   final ScrollController controller;
   final PortfolioData content;
 
+  TextSpan _contactMessage() {
+    final message = content.contactMessage;
+    final accent = content.contactMessageAccent;
+    final start = accent.trim().isEmpty ? -1 : message.indexOf(accent);
+    if (start < 0) return TextSpan(text: message);
+
+    return TextSpan(
+      text: message.substring(0, start),
+      children: [
+        TextSpan(
+          text: accent,
+          style: const TextStyle(color: AppTheme.primary),
+        ),
+        TextSpan(text: message.substring(start + accent.length)),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -22,8 +40,8 @@ class PortfolioContactSection extends StatelessWidget {
         ScrollReveal(
           controller: controller,
           delay: const Duration(milliseconds: 120),
-          child: Text(
-            content.contactMessage,
+          child: Text.rich(
+            _contactMessage(),
             style: Theme.of(
               context,
             ).textTheme.headlineMedium?.copyWith(fontSize: 34, height: 1.35),
@@ -82,7 +100,7 @@ class _ContactRow extends StatelessWidget {
               child: Text(
                 contact.label,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppTheme.primary,
+                  color: AppTheme.text,
                   fontWeight: FontWeight.w700,
                 ),
               ),
