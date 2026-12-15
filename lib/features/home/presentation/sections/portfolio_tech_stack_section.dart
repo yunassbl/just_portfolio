@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:just_portfolio/app/theme/app_theme.dart';
 import 'package:just_portfolio/features/home/data/portfolio_data.dart';
+import 'package:just_portfolio/features/home/presentation/widgets/korean_text.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/scroll_reveal.dart';
 
 class PortfolioTechStackSection extends StatelessWidget {
@@ -49,14 +50,14 @@ class _StackGroupRow extends StatelessWidget {
         child: LayoutBuilder(
           builder: (context, constraints) {
             final wide = constraints.maxWidth >= 700;
-            final title = Text(
+            final title = KoreanText(
               group.title,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: AppTheme.primary,
                 fontWeight: FontWeight.w700,
               ),
             );
-            final items = Text(
+            final items = KoreanText(
               group.items.join(' / '),
               style: Theme.of(context).textTheme.bodyLarge,
             );

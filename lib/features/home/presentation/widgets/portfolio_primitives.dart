@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:just_portfolio/app/theme/app_theme.dart';
+import 'package:just_portfolio/features/home/presentation/widgets/korean_text.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/scroll_reveal.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -26,7 +27,7 @@ class SectionHeading extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            KoreanText(
               number,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                 color: AppTheme.primary,
@@ -34,7 +35,10 @@ class SectionHeading extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 8),
-            Text(title, style: Theme.of(context).textTheme.headlineMedium),
+            KoreanText(
+              title,
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
           ],
         ),
       ),
@@ -88,7 +92,10 @@ class BulletLine extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           Expanded(
-            child: Text(text, style: Theme.of(context).textTheme.bodyMedium),
+            child: KoreanText(
+              text,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
           ),
         ],
       ),
@@ -114,7 +121,7 @@ class TextPill extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        child: Text(
+        child: KoreanText(
           label,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
             color: selected ? AppTheme.primary : AppTheme.text,
@@ -152,7 +159,7 @@ class ImagePlaceholder extends StatelessWidget {
           border: Border.all(color: AppTheme.border),
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Text(
+        child: KoreanText(
           label,
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodyMedium,
@@ -175,7 +182,7 @@ class MetaBlock extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          KoreanText(
             label,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: AppTheme.primary,
@@ -183,7 +190,7 @@ class MetaBlock extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          Text(value, style: Theme.of(context).textTheme.bodyMedium),
+          KoreanText(value, style: Theme.of(context).textTheme.bodyMedium),
         ],
       ),
     );
@@ -210,7 +217,7 @@ class ExternalLinkText extends StatelessWidget {
         tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         foregroundColor: enabled ? AppTheme.primary : AppTheme.muted,
       ),
-      child: Text(
+      child: KoreanText(
         label.isEmpty ? value : '$label: $value',
         textAlign: TextAlign.start,
       ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:just_portfolio/app/theme/app_theme.dart';
 import 'package:just_portfolio/features/home/data/portfolio_data.dart';
+import 'package:just_portfolio/features/home/presentation/widgets/korean_text.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/portfolio_primitives.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/scroll_reveal.dart';
 
@@ -14,24 +15,6 @@ class PortfolioContactSection extends StatelessWidget {
   final ScrollController controller;
   final PortfolioData content;
 
-  TextSpan _contactMessage() {
-    final message = content.contactMessage;
-    final accent = content.contactMessageAccent;
-    final start = accent.trim().isEmpty ? -1 : message.indexOf(accent);
-    if (start < 0) return TextSpan(text: message);
-
-    return TextSpan(
-      text: message.substring(0, start),
-      children: [
-        TextSpan(
-          text: accent,
-          style: const TextStyle(color: AppTheme.primary),
-        ),
-        TextSpan(text: message.substring(start + accent.length)),
-      ],
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -40,8 +23,9 @@ class PortfolioContactSection extends StatelessWidget {
         ScrollReveal(
           controller: controller,
           delay: const Duration(milliseconds: 120),
-          child: Text.rich(
-            _contactMessage(),
+          child: KoreanText(
+            content.contactMessage,
+            accent: content.contactMessageAccent,
             style: Theme.of(
               context,
             ).textTheme.headlineMedium?.copyWith(fontSize: 34, height: 1.35),
@@ -59,7 +43,7 @@ class PortfolioContactSection extends StatelessWidget {
               ))
                 _ContactRow(contact: contact),
               const SizedBox(height: 72),
-              Text(
+              KoreanText(
                 content.creditLine1,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: AppTheme.text,
@@ -67,7 +51,7 @@ class PortfolioContactSection extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              Text(
+              KoreanText(
                 content.creditLine2,
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
@@ -97,7 +81,7 @@ class _ContactRow extends StatelessWidget {
           children: [
             SizedBox(
               width: 132,
-              child: Text(
+              child: KoreanText(
                 contact.label,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: AppTheme.text,

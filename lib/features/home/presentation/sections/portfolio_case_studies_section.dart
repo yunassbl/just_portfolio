@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:just_portfolio/app/theme/app_theme.dart';
 import 'package:just_portfolio/features/home/data/portfolio_data.dart';
+import 'package:just_portfolio/features/home/presentation/widgets/korean_text.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/portfolio_primitives.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/scroll_reveal.dart';
 
@@ -79,7 +80,7 @@ class _CaseMeta extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
+        KoreanText(
           study.number,
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
             color: AppTheme.primary,
@@ -87,9 +88,15 @@ class _CaseMeta extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 12),
-        Text(study.title, style: Theme.of(context).textTheme.headlineMedium),
+        KoreanText(
+          study.title,
+          style: Theme.of(context).textTheme.headlineMedium,
+        ),
         const SizedBox(height: 10),
-        Text(study.summary, style: Theme.of(context).textTheme.bodyMedium),
+        KoreanText(
+          study.summary,
+          style: Theme.of(context).textTheme.bodyMedium,
+        ),
         const SizedBox(height: 28),
         MetaBlock(label: 'STATUS', value: study.status),
         MetaBlock(label: 'PLATFORM', value: study.platform),
@@ -133,7 +140,7 @@ class _CaseDetail extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          KoreanText(
             label,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               color: AppTheme.primary,
@@ -141,7 +148,7 @@ class _CaseDetail extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 6),
-          SelectableText(text, style: Theme.of(context).textTheme.bodyMedium),
+          KoreanText(text, style: Theme.of(context).textTheme.bodyMedium),
         ],
       ),
     );

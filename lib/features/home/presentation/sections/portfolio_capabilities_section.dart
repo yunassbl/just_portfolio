@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:just_portfolio/app/theme/app_theme.dart';
 import 'package:just_portfolio/features/home/data/portfolio_data.dart';
+import 'package:just_portfolio/features/home/presentation/widgets/korean_text.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/portfolio_primitives.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/scroll_reveal.dart';
 
@@ -26,7 +27,7 @@ class _PortfolioCapabilitiesSectionState
   @override
   Widget build(BuildContext context) {
     if (widget.capabilities.isEmpty) {
-      return Text(
+      return KoreanText(
         '아직 등록된 역량이 없습니다.',
         style: Theme.of(context).textTheme.bodyLarge,
       );
@@ -97,8 +98,9 @@ class _CapabilityNav extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
-      direction: Axis.vertical,
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 8,
       children: [
         for (final (index, capability) in capabilities.indexed)
@@ -113,7 +115,7 @@ class _CapabilityNav extends StatelessWidget {
               borderRadius: BorderRadius.circular(6),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 8),
-                child: Text(
+                child: KoreanText(
                   capability.navLabel,
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
                     color: selectedIndex == index
@@ -140,12 +142,12 @@ class _CapabilityDetail extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          KoreanText(
             capability.title,
             style: Theme.of(context).textTheme.titleMedium,
           ),
           const SizedBox(height: 12),
-          Text(
+          KoreanText(
             capability.description,
             style: Theme.of(context).textTheme.bodyLarge,
           ),

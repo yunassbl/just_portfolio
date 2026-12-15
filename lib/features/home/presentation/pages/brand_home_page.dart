@@ -9,6 +9,7 @@ import 'package:just_portfolio/features/home/presentation/sections/portfolio_int
 import 'package:just_portfolio/features/home/presentation/sections/portfolio_project_archive_section.dart';
 import 'package:just_portfolio/features/home/presentation/sections/portfolio_tech_stack_section.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/credit_index.dart';
+import 'package:just_portfolio/features/home/presentation/widgets/korean_text.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/portfolio_primitives.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/scene_section.dart';
 
@@ -237,7 +238,7 @@ class _MainScrollContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (sections.isEmpty) {
-      return const Center(child: Text('표시할 섹션이 없습니다.'));
+      return const Center(child: KoreanText('표시할 섹션이 없습니다.'));
     }
     return SingleChildScrollView(
       controller: controller,

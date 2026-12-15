@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:just_portfolio/app/theme/app_theme.dart';
 import 'package:just_portfolio/features/home/data/portfolio_data.dart';
+import 'package:just_portfolio/features/home/presentation/widgets/korean_text.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/portfolio_primitives.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/scroll_reveal.dart';
 
@@ -31,7 +32,7 @@ class PortfolioIntroSection extends StatelessWidget {
               ScrollReveal(
                 controller: controller,
                 offset: 28,
-                child: Text(
+                child: KoreanText(
                   content.name,
                   style: Theme.of(context).textTheme.displayMedium?.copyWith(
                     fontSize: wide ? 64 : 48,
@@ -44,7 +45,7 @@ class PortfolioIntroSection extends StatelessWidget {
                 controller: controller,
                 delay: const Duration(milliseconds: 90),
                 offset: 28,
-                child: Text(
+                child: KoreanText(
                   content.role,
                   style: Theme.of(
                     context,
@@ -58,7 +59,7 @@ class PortfolioIntroSection extends StatelessWidget {
                 offset: 32,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 760),
-                  child: Text(
+                  child: KoreanText(
                     content.tagline,
                     style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                       fontSize: wide ? 34 : 28,
@@ -74,7 +75,7 @@ class PortfolioIntroSection extends StatelessWidget {
                 offset: 32,
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 690),
-                  child: Text(
+                  child: KoreanText(
                     content.heroDescription,
                     style: Theme.of(
                       context,
@@ -94,12 +95,12 @@ class PortfolioIntroSection extends StatelessWidget {
                     if (onWorkPressed != null)
                       FilledButton(
                         onPressed: onWorkPressed,
-                        child: const Text('프로젝트 보기'),
+                        child: const KoreanText('프로젝트 보기'),
                       ),
                     if (onContactPressed != null)
                       OutlinedButton(
                         onPressed: onContactPressed,
-                        child: const Text('연락하기'),
+                        child: const KoreanText('연락하기'),
                       ),
                   ],
                 ),

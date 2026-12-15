@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:just_portfolio/app/theme/app_theme.dart';
 import 'package:just_portfolio/features/home/data/portfolio_data.dart';
+import 'package:just_portfolio/features/home/presentation/widgets/korean_text.dart';
 
 class CreditIndex extends StatelessWidget {
   const CreditIndex({
@@ -27,7 +28,7 @@ class CreditIndex extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(name, style: Theme.of(context).textTheme.titleMedium),
+            KoreanText(name, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 56),
             Expanded(
               child: SingleChildScrollView(
@@ -85,7 +86,7 @@ class MobileSectionHeader extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Text(
+                  KoreanText(
                     '$number / $total',
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: AppTheme.primary,
@@ -94,8 +95,9 @@ class MobileSectionHeader extends StatelessWidget {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(
+                    child: KoreanText(
                       item.label,
+                      maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: AppTheme.text,
@@ -150,7 +152,7 @@ class _IndexButton extends StatelessWidget {
             children: [
               SizedBox(
                 width: 26,
-                child: Text(
+                child: KoreanText(
                   number,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: color,
@@ -159,7 +161,7 @@ class _IndexButton extends StatelessWidget {
                 ),
               ),
               Expanded(
-                child: Text(
+                child: KoreanText(
                   item.label,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: color,

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:just_portfolio/features/home/presentation/widgets/korean_text.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/portfolio_primitives.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/scroll_reveal.dart';
 
@@ -32,7 +33,7 @@ class PortfolioAboutSection extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   for (final paragraph in paragraphs) ...[
-                    SelectableText(
+                    KoreanText(
                       paragraph,
                       style: Theme.of(context).textTheme.bodyLarge,
                     ),

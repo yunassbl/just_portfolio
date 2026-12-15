@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:just_portfolio/app/theme/app_theme.dart';
 import 'package:just_portfolio/features/home/data/portfolio_data.dart';
+import 'package:just_portfolio/features/home/presentation/widgets/korean_text.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/portfolio_primitives.dart';
 import 'package:just_portfolio/features/home/presentation/widgets/scroll_reveal.dart';
 
@@ -57,7 +58,7 @@ class _PortfolioProjectArchiveSectionState
         ),
         const SizedBox(height: 28),
         if (selected == null)
-          Text(
+          KoreanText(
             widget.projects.isEmpty
                 ? '아직 등록된 프로젝트가 없습니다.'
                 : '이 카테고리에 등록된 프로젝트가 없습니다.',
@@ -197,7 +198,7 @@ class _ProjectListRow extends StatelessWidget {
             children: [
               SizedBox(
                 width: 38,
-                child: Text(
+                child: KoreanText(
                   number,
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: color,
@@ -209,14 +210,14 @@ class _ProjectListRow extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    KoreanText(
                       project.title,
                       style: Theme.of(
                         context,
                       ).textTheme.titleMedium?.copyWith(color: color),
                     ),
                     const SizedBox(height: 4),
-                    Text(
+                    KoreanText(
                       _projectSummary(project),
                       style: Theme.of(context).textTheme.bodyMedium,
                     ),
@@ -252,19 +253,18 @@ class _ProjectDetails extends StatelessWidget {
         // The mobile header already contains the title.
         if (!compact) ...[
           const SizedBox(height: 22),
-          Text(project.title, style: theme.headlineMedium),
+          KoreanText(project.title, style: theme.headlineMedium),
         ],
         if (project.subtitle.trim().isNotEmpty) ...[
           SizedBox(height: compact ? 16 : 8),
-          Text(project.subtitle, style: theme.bodyMedium),
+          KoreanText(project.subtitle, style: theme.bodyMedium),
         ],
         if (project.description.trim().isNotEmpty) ...[
           SizedBox(height: gap),
-          // The surrounding SelectionArea handles mobile text selection.
-          if (compact)
-            Text(project.description, style: theme.bodyMedium)
-          else
-            SelectableText(project.description, style: theme.bodyLarge),
+          KoreanText(
+            project.description,
+            style: compact ? theme.bodyMedium : theme.bodyLarge,
+          ),
         ],
         SizedBox(height: gap),
         if (project.role.trim().isNotEmpty)
@@ -309,8 +309,8 @@ class _MobileProjectTile extends StatelessWidget {
               vertical: 8,
             ),
             childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 18),
-            title: Text(project.title),
-            subtitle: Text(_projectSummary(project)),
+            title: KoreanText(project.title),
+            subtitle: KoreanText(_projectSummary(project)),
             children: [
               RepaintBoundary(
                 child: _ProjectDetails(project: project, compact: true),

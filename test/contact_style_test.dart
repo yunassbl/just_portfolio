@@ -44,7 +44,7 @@ void main() {
 
   const message = '함께 연락해 주세요. 다시 연락해 주세요!';
   const phrase = '연락해 주세요';
-  for (final accent in [phrase, '', '   ', '없는 문구']) {
+  for (final accent in [phrase, '락해', '', '   ', '없는 문구']) {
     testWidgets('연락 문장을 유지하고 처음 일치하는 구절만 강조한다 (강조값 "$accent")', (tester) async {
       final data = PortfolioData(
         sections: sections,
@@ -54,16 +54,24 @@ void main() {
       await pumpTestApp(tester, AppBrandSite(content: data));
       final heading = _text(tester, message);
       expect(heading.style?.color, AppTheme.text);
-      final start = message.indexOf(phrase);
-      for (var i = 0; i < message.length; i++) {
+      final start = accent.trim().isEmpty ? -1 : message.indexOf(accent);
+      // Flutter positions use the display string, including layout hints.
+      final display = heading.toPlainText(includeSemanticsLabels: false);
+      expect(display.replaceAll('\u2060', ''), message);
+      var sourceIndex = 0;
+      for (var i = 0; i < display.length; i++) {
+        if (display[i] == '\u2060') continue;
         final span = heading.getSpanForPosition(TextPosition(offset: i))!;
         final highlighted =
-            accent == phrase && i >= start && i < start + phrase.length;
+            start >= 0 &&
+            sourceIndex >= start &&
+            sourceIndex < start + accent.length;
         expect(
           span.style?.color ?? heading.style?.color,
           highlighted ? AppTheme.primary : AppTheme.text,
-          reason: '문자 위치 $i',
+          reason: '문자 위치 $sourceIndex',
         );
+        sourceIndex++;
       }
     });
   }
