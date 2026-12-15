@@ -21,6 +21,11 @@ jobs:
     name: Analyze, Test, Build
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      pages_enabled: ${{ steps.pages.outputs.enabled }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,6 +34,9 @@ jobs:
 
       - name: Test Pages path resolver
         run: sh .github/scripts/test_base_href.sh
+
+      - name: Test Pages source check
+        run: sh .github/scripts/test_pages_source.sh
 
       - name: Set up Flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
@@ -66,11 +74,38 @@ jobs:
           BASE_HREF: ${{ steps.base.outputs.value }}
         run: flutter build web --no-pub --release --base-href "$BASE_HREF"
 
-      - name: Upload Pages artifact
+      - name: Check Pages publishing source
+        id: pages
         if: >-
           ${{ github.event.repository.private == false &&
               github.ref == 'refs/heads/main' &&
               (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          response=$(mktemp)
+          trap 'rm -f "$response"' EXIT
+          status=$(curl --silent --show-error --connect-timeout 10 --max-time 30 \
+            --output "$response" --write-out '%{http_code}' \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header 'Accept: application/vnd.github+json' \
+            --header 'X-GitHub-Api-Version: 2026-03-10' \
+            "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/pages")
+          enabled=$(sh .github/scripts/pages_source.sh "$status" < "$response")
+          printf 'enabled=%s\n' "$enabled" >> "$GITHUB_OUTPUT"
+          if [ "$enabled" = false ]; then
+            cat >> "$GITHUB_STEP_SUMMARY" <<'EOF'
+          ### GitHub Pages 배포를 건너뛰었어요
+
+          검사와 빌드는 통과했어요. 사이트를 배포하려면 다음 두 단계를 진행해 주세요.
+
+          1. **Settings → Pages → Build and deployment → Source**에서 **GitHub Actions**를 선택해요.
+          2. **Actions → Portfolio CI and Pages → Run workflow**에서 `main`을 선택하고 **Run workflow**를 눌러요.
+          EOF
+          fi
+
+      - name: Upload Pages artifact
+        if: steps.pages.outputs.enabled == 'true'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: build/web
@@ -81,6 +116,7 @@ jobs:
     needs: verify
     if: >-
       ${{ needs.verify.result == 'success' &&
+          needs.verify.outputs.pages_enabled == 'true' &&
           github.event.repository.private == false &&
           github.ref == 'refs/heads/main' &&
           (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
