@@ -150,8 +150,8 @@ void main() {
     expect(tester.takeException(), isNull);
     final placeholders = find.byType(ImagePlaceholder);
     expect(placeholders, findsNWidgets(2));
-    expect(find.text(fixtureLabels.profileImage), findsOneWidget);
-    expect(find.text(fixtureLabels.projectImage), findsOneWidget);
+    expect(find.text(fixtureLabels.profilePlaceholder), findsOneWidget);
+    expect(find.text(fixtureLabels.projectPlaceholder), findsOneWidget);
     expect([
       tester.getRect(placeholders.first),
       tester.getRect(placeholders.last),

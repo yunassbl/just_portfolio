@@ -216,8 +216,8 @@ class PortfolioContent {
     categoryAutomation: '자동화',
     categoryExperiment: '기타',
     // 이미지를 불러오지 못했을 때 표시할 문구와 화면 읽기용 덧말
-    profileImage: 'PROFILE\nIMAGE',
-    projectImage: 'PROJECT\nIMAGE',
+    profilePlaceholder: 'PROFILE\nIMAGE',
+    projectPlaceholder: 'PROJECT\nIMAGE',
     placeholderSuffix: 'placeholder',
     // 내용이 없을 때
     noSections: '표시할 섹션이 없습니다.',

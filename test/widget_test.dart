@@ -478,6 +478,19 @@ void main() {
     expect(portfolioLinkUri('javascript:alert(1)'), isNull);
   });
 
+  test('상대 PDF 링크는 확장자 대소문자와 관계없이 사이트 경로에서 열린다', () {
+    final base = Uri.parse('https://example.org/my-site/');
+    for (final path in ['Resume.PDF', 'docs/My%20CV.PdF?v=2#page=1']) {
+      final link = portfolioLinkUri(path)!;
+      expect(base.resolveUri(link), Uri.parse('$base$path'));
+    }
+    expect(
+      portfolioLinkUri('https://example.org/Resume.PDF')?.host,
+      'example.org',
+    );
+    expect(portfolioLinkUri('name@example.PDF')?.scheme, 'mailto');
+  });
+
   testWidgets('F10 좁은 화면에서 프로젝트를 실제로 펼칠 수 있다', (tester) async {
     final controller = ScrollController();
     addTearDown(controller.dispose);

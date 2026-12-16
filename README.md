@@ -113,6 +113,7 @@ static const resumeUrl = '';
 - 이름과 직무는 첫 화면과 메뉴에 들어가요. 이메일과 전화번호는 연락처 섹션에 들어가요.
 - 전화번호는 국가번호를 넣어도 돼요. 예시처럼 0으로만 된 번호는 눌러도 전화가 연결되지 않아요.
 - 안 쓰는 연락처는 값을 빈 문자열 `''`로 두면 화면에서 사라져요.
+- 이력서(`resumeUrl`)는 외부 주소를 넣거나 저장소에 PDF를 올려서 연결해요. [이력서 링크를 걸고 싶어요](#이력서-링크를-걸고-싶어요)를 봐요.
 - 연락처 섹션 위의 인사 문장은 `contactMessage`예요. 그중 주황으로 강조할 부분을 `contactMessageAccent`에 문장 속 글자 그대로 적어요. 처음 나오는 한 곳만 강조되고, 빈 문자열 `''`로 두거나 문장에 없는 글자를 넣으면 전체가 흰색이에요.
 
 ### 나머지 내용
@@ -167,13 +168,16 @@ static const resumeUrl = '';
 
 3. **Commit changes**를 누르면 Actions가 다시 배포해요.
 
-- 경로는 `assets/images/파일이름`으로 적고, 대소문자까지 올린 파일 이름과 똑같이 써요. 파일 이름은 영어 소문자, 숫자, `-`로 짓는 게 안전해요.
+- 경로는 `assets/images/파일이름`으로 적고, 대소문자까지 올린 파일 이름과 똑같이 써요. 사진은 `assets/images` 안에 폴더를 더 만들지 말고 바로 올려요.
+- 파일 이름은 영어 소문자, 숫자, `-`로 지어요. 한글 이름은 맥에서 올리면 똑같아 보여도 다른 글자로 저장돼서 못 찾을 수 있어요.
+- jpg, jpeg, png, webp, gif 파일만 돼요. 아이폰 사진(HEIC)은 JPEG로 바꿔서 올려요.
 - 사진을 안 쓸 곳은 `''`로 비워요. 사진 칸과 그 여백이 통째로 사라져요.
 - 프로필은 360×440(세로로 긴 9:11), 프로젝트는 1440×600(가로로 긴 12:5) 비율이면 거의 안 잘려요. 비율이 다르면 칸에 맞게 잘려요. 프로젝트 사진은 왼쪽 위를 더 남기고 잘라요. 휴대폰에서는 프로젝트 칸이 더 좁아서 오른쪽이 조금 더 잘려요.
 - 처음 열 때 받는 양이 늘지 않게 한 장에 200KB 이하 JPEG을 추천해요. 예시 그림은 10~50KB예요.
-- 경로를 잘못 적었거나 파일이 없으면 그 칸에 `PROFILE IMAGE`·`PROJECT IMAGE` 자리 표시가 나와요. 이 글자는 [`labels`](#버튼과-항목-이름)의 `profileImage`·`projectImage`예요. 이름은 같지만 사진 경로가 아니라 자리 표시 글자예요.
+- 경로가 틀렸거나 파일이 없거나 형식이 안 맞으면 Actions의 Test 단계에서 배포를 막고 고칠 값을 알려 줘요. [Actions에 빨간 X가 떴어요](#actions에-빨간-x가-떴어요)를 봐요.
+- 검사를 통과했는데도 화면에서 사진을 못 불러오면 그 칸에 `PROFILE IMAGE`·`PROJECT IMAGE` 자리 표시가 나와요. 이 글자는 [`labels`](#버튼과-항목-이름)의 `profilePlaceholder`·`projectPlaceholder`에서 바꿔요.
 - 예시 그림을 다 바꿨으면 `sample-`로 시작하는 파일은 지워도 돼요. `.gitkeep`은 꼭 남겨요. 폴더가 통째로 사라지면 Actions의 Analyze 단계가 실패해요.
-- `https://`로 시작하는 외부 이미지 주소는 쓸 수 없어요. 저장소에 올린 파일만 써요.
+- `https://`로 시작하는 외부 이미지 주소는 쓸 수 없어요. 저장소에 올린 파일만 써요. 적으면 Test 단계에서 막아요.
 - 화면 읽기 프로그램은 프로필 사진을 `name`으로, 프로젝트 사진을 프로젝트 제목으로 읽어요.
 
 ### 섹션 이름과 순서
@@ -215,13 +219,14 @@ static const labels = PortfolioLabels(
 | 프로젝트 상세 (ROLE·TECH)     | `projectRole`, `projectTech`                                                                        |
 | 프로젝트 링크 (GitHub 등)     | `githubLink`, `demoLink`, `storeLink`                                                               |
 | 카테고리 필터와 목록          | `categoryAll`, `categoryMobileApp`, `categoryWeb`, `categoryAutomation`, `categoryExperiment`       |
-| 사진을 못 불러올 때 자리 표시 | `profileImage`, `projectImage`                                                                      |
+| 사진을 못 불러올 때 자리 표시 | `profilePlaceholder`, `projectPlaceholder`                                                          |
 | 화면 읽기 프로그램용 덧말     | `placeholderSuffix` (자리 표시 뒤에 붙여 읽어요)                                                    |
 | 내용이 없을 때                | `noSections`, `noCapabilities`, `noProjects`, `noCategoryProjects`                                  |
 
 - 따옴표 안 글자만 바꾸고 `viewProjects:` 같은 왼쪽 이름은 그대로 둬요.
 - 대표 사례의 `caseRole`과 프로젝트의 `projectRole`은 따로 있어서 다르게 써도 돼요.
-- 이 기능이 생기기 전에 만든 저장소에 새 화면 코드만 가져오면 `labels`가 없어서 버튼과 항목 이름이 빈칸으로 나와요. 이 템플릿의 `labels` 묶음과 `data` 안의 `labels: labels,` 줄을 내 콘텐츠 파일에 같이 옮겨 와요.
+- `placeholderSuffix` 말고는 빈 문자열 `''`로 둘 수 없어요. 비어 있으면 화면에 빈칸이 생기니까 Test 단계에서 막아요.
+- 이 기능이 생기기 전에 만든 콘텐츠 파일을 지금 템플릿에 옮기면 `labels`가 없어서 Test 단계에서 막혀요. 이 템플릿의 `labels` 묶음과 `data` 안의 `labels: labels,` 줄을 내 콘텐츠 파일에 같이 옮겨 와요.
 
 ### 문장 쓸 때 팁
 
@@ -285,7 +290,7 @@ static const labels = PortfolioLabels(
 | Actions에서 수동 실행     | 고른 브랜치를 검증해요. 공개 저장소의 `main`을 고르면 성공 후 배포까지 해요.  |
 
 - 분석, 테스트, 빌드 중 하나라도 실패하면 새 버전을 배포하지 않아요. 이전에 배포된 사이트가 그대로 남아요.
-- 섹션·프로젝트 ID 중복 같은 잘못된 콘텐츠 설정도 테스트 단계에서 막아요.
+- 섹션·프로젝트 ID 중복, 없는 사진·이력서 파일, 빈 `labels` 값 같은 잘못된 콘텐츠 설정도 테스트 단계에서 막아요.
 - 배포는 `main` 브랜치에서만 해요.
 - 배포하기 전에 저장소의 Pages 설정을 확인해요. Source가 **GitHub Actions**일 때만 배포하고, 아직 Pages를 안 켰거나 브랜치 방식이면 배포를 건너뛴 채 초록으로 끝내면서 실행 요약에 설정 방법을 남겨요. Pages 설정을 읽지 못하면(권한·서버 오류) 빨간 X로 알려 줘요.
 - 배포 job에만 Pages 쓰기와 ID 토큰 권한을 줘요. 검증 job은 저장소 읽기와 Pages 설정 읽기만 해요. 개인 액세스 토큰은 필요 없어요.
@@ -318,6 +323,9 @@ flutter build web --release --base-href /REPOSITORY_NAME/
 
 - 기능 테스트는 [`test/fixtures/portfolio_fixtures.dart`](test/fixtures/portfolio_fixtures.dart)의 고정 데이터를 써요. 그래서 내 콘텐츠를 고쳐도 테스트 데이터는 안 고쳐도 돼요.
 - [`test/portfolio_content_test.dart`](test/portfolio_content_test.dart)는 실제 콘텐츠의 섹션·프로젝트 ID 중복과 모바일·데스크톱 화면 오류를 검사해요.
+  - 사진 경로가 `assets/images`의 실제 파일과 대소문자까지 같은지, 이력서 PDF를 상대 경로로 적었다면 `web`에 그 파일이 있는지, `labels`에 빈 값이 없는지도 봐요.
+  - 맥은 보통 파일 이름의 대소문자를 구분하지 않아서 내 컴퓨터에서는 틀린 이름도 열릴 수 있어요. 이 검사는 폴더의 실제 파일 이름과 그대로 비교해서, 내 컴퓨터에서 돌려도 GitHub Pages와 같은 결과가 나와요.
+  - 판정 규칙은 [`test/support/content_validation.dart`](test/support/content_validation.dart)에 있고, 규칙이 맞게 막는지는 [`test/content_validation_test.dart`](test/content_validation_test.dart)가 확인해요.
 - 안 쓰는 연락처나 프로젝트를 비우고 섹션을 지우거나 순서를 바꾸는 건 괜찮아요. ID만 겹치지 않게 해요.
 - [`test/label_source_test.dart`](test/label_source_test.dart)는 화면 코드(`lib/features/home`)에 글자가 직접 들어가면 막아요. 화면에 보이는 글은 모두 콘텐츠 파일에서 오게 하려는 검사예요. 콘텐츠 파일만 고칠 때는 신경 안 써도 돼요. 화면 코드를 직접 고쳐서 글자를 넣었고 이 검사가 필요 없다면 이 파일을 지워도 돼요.
 - [`test/web/startup.js`](test/web/startup.js)는 로딩 화면의 시간 규칙을 확인하는 브라우저 검사예요. `flutter test`와 Actions에서는 돌지 않아요. `web/index.html`의 로딩 화면 스크립트를 고쳤을 때만 파일 맨 위 주석대로 직접 돌려요.
@@ -412,7 +420,13 @@ docs/images/                     이 문서의 스크린샷
 
 - **Analyze 단계 실패**: 따옴표나 쉼표가 빠졌을 가능성이 커요. 마지막으로 고친 줄부터 확인해요.
   - 로그에 `asset_directory_does_not_exist`가 보이면 `assets/images` 폴더가 지워진 거예요. **Add file → Create new file**에서 파일 이름을 `assets/images/.gitkeep`으로 적고 빈 파일로 커밋해요.
-- **Test 단계 실패**: 섹션이나 프로젝트 `id`가 겹치지 않는지 확인해요.
+  - 로그에 `The named parameter 'profileImage' isn't defined`(또는 `'projectImage'`)가 보이면 예전 콘텐츠 파일이에요. `labels` 안의 `profileImage:`·`projectImage:`를 `profilePlaceholder:`·`projectPlaceholder:`로 바꿔요. 파일 위쪽의 `static const profileImage`와 `data` 안의 `profileImage: profileImage,`는 사진 경로라서 그대로 둬요.
+- **Test 단계 실패**: 콘텐츠 검사에 걸리면 로그에 고칠 값과 방법이 한국어로 나와요. 섹션이나 프로젝트 `id`가 겹쳐도 여기서 막혀요.
+  - `사진을 찾을 수 없습니다`: 경로와 파일 이름을 대소문자까지 맞추고, 사진이 `assets/images` 바로 아래에 있는지 봐요. 이름이 똑같아 보이면 한글 파일 이름일 수 있어요. 영어 이름으로 바꿔 다시 올려요. 사진이 전부 이 메시지로 막히면 `pubspec.yaml`의 `assets:` 목록에 `- assets/images/` 줄이 있는지 봐요.
+  - `형식을 지원하지 않습니다`: jpg, png, webp, gif 중 하나로 바꿔서 올려요. 아이폰 사진(HEIC)이 여기에 걸려요.
+  - `경로를 사용할 수 없습니다`: 사진은 `assets/images/파일이름`으로 적어요. 이력서는 `web`에 올린 파일 이름을 앞에 `/` 없이 적어요.
+  - `resumeUrl ... 파일을 찾을 수 없습니다`: 메시지에 나온 위치(`web/...`)에 PDF가 대소문자까지 같은 이름으로 있는지 봐요. 외부 주소라면 `https://`부터 적어요.
+  - `labels를 확인해 주세요`: 로그에 나온 `labels.이름`에 화면에 보일 글자를 채워요. 예전 콘텐츠 파일이라 `labels`가 통째로 없으면 [버튼과 항목 이름](#버튼과-항목-이름) 맨 아래 안내대로 옮겨 와요.
   - 로그에 `화면 문구는 portfolio_content.dart에서 전달하세요`가 보이면 화면 코드(`lib/features/home`)에 글자를 직접 넣은 거예요. 아래 [테스트는 이렇게 나뉘어 있어요](#테스트는-이렇게-나뉘어-있어요)를 봐요.
   - 로그에 `Shell subprocess crashed`가 보이면 내 수정 때문이 아니라 GitHub 실행 환경에서 테스트 프로그램이 갑자기 꺼진 걸 수 있어요. 실행 페이지 오른쪽 위 **Re-run jobs** → **Re-run failed jobs**로 다시 돌려 봐요. 다시 해도 같으면 이슈로 알려 주세요.
 - **Check Pages publishing source 단계 실패**: Pages 설정을 읽지 못한 경우예요. 잠시 뒤 **Re-run jobs**로 다시 돌려 보고, 계속되면 이슈로 알려 주세요.
@@ -434,7 +448,19 @@ docs/images/                     이 문서의 스크린샷
 
 ### 이력서 링크를 걸고 싶어요.
 
-`resumeUrl`에 이력서 파일의 `https://` 주소를 넣어요. 비워 두면 연락처에서 숨겨져요.
+`resumeUrl`에 적어요. 비워 두면 연락처에서 숨겨져요. 방법은 두 가지예요.
+
+- **외부 주소**: 구글 드라이브처럼 다른 곳에 올린 파일의 `https://` 주소를 그대로 넣어요.
+- **저장소에 PDF 올리기**: `web` 폴더에서 **Add file → Upload files**로 PDF를 올리고, `resumeUrl`에는 파일 이름만 적어요.
+
+  ```dart
+  static const resumeUrl = 'resume.pdf';
+  ```
+
+  `web/resume.pdf`를 올렸다면 사이트 주소 뒤에 붙어서 `https://아이디.github.io/저장소이름/resume.pdf`로 열려요.
+  - 앞에 `/`를 붙이지 않아요. 붙이면 저장소 이름이 빠진 주소로 갈 수 있어서 Test 단계에서 막아요.
+  - 대소문자까지 올린 파일 이름과 똑같이 써요. 파일이 없거나 이름이 다르면 Test 단계에서 막아요.
+  - 공개 저장소라서 PDF도 누구나 받을 수 있고, 나중에 지워도 커밋 기록에 남아요. 주민등록번호나 집 주소처럼 공개하면 안 되는 정보는 빼고 올려요.
 
 ### 영어 사이트로 쓸 수 있어요?
 

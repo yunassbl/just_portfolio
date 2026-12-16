@@ -281,7 +281,7 @@ class _ProjectDetails extends StatelessWidget {
           PortfolioImage(
             asset: image,
             semanticLabel: project.title,
-            fallbackLabel: labels.projectImage,
+            fallbackLabel: labels.projectPlaceholder,
             semanticsSuffix: labels.placeholderSuffix,
             height: compact ? 150 : 220,
             // Keep the upper-left of project screenshots in view when cropped.

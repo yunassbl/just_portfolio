@@ -292,7 +292,7 @@ Uri? portfolioLinkUri(String rawValue) {
     return Uri(scheme: 'mailto', path: value);
   }
 
-  if (uri.path.endsWith('.pdf')) return uri;
+  if (uri.path.toLowerCase().endsWith('.pdf')) return uri;
   if (value.contains(' ') || !value.contains('.')) return null;
   final webUri = Uri.tryParse('https://$value');
   return webUri != null && webUri.host.isNotEmpty ? webUri : null;

@@ -43,7 +43,7 @@ class PortfolioAboutSection extends StatelessWidget {
               final profile = PortfolioImage(
                 asset: path,
                 semanticLabel: content.name,
-                fallbackLabel: content.labels.profileImage,
+                fallbackLabel: content.labels.profilePlaceholder,
                 semanticsSuffix: content.labels.placeholderSuffix,
                 width: 180,
                 height: 220,

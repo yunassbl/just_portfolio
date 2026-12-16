@@ -23,8 +23,8 @@ class PortfolioLabels {
     this.categoryWeb = '',
     this.categoryAutomation = '',
     this.categoryExperiment = '',
-    this.profileImage = '',
-    this.projectImage = '',
+    this.profilePlaceholder = '',
+    this.projectPlaceholder = '',
     this.placeholderSuffix = '',
     this.noSections = '',
     this.noCapabilities = '',
@@ -53,8 +53,8 @@ class PortfolioLabels {
   final String categoryWeb;
   final String categoryAutomation;
   final String categoryExperiment;
-  final String profileImage;
-  final String projectImage;
+  final String profilePlaceholder;
+  final String projectPlaceholder;
   final String placeholderSuffix;
   final String noSections;
   final String noCapabilities;
